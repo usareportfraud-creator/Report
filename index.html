@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scam &amp; Fraud Refund Claim Form</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+    @media print {
+      body {
+        background: #ffffff !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only-clean {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        margin: 0 !important;
+        max-width: 100% !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen antialiased">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="no-print fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 rounded-lg bg-slate-900 px-4 py-3 text-sm font-medium text-white shadow-lg transition-all">
+    <span id="toast-icon" class="inline-flex h-5 w-5 items-center justify-center rounded-full bg-emerald-500 text-xs text-white">✓</span>
+    <span id="toast-message">Action completed</span>
+  </div>
+
+  <!-- Top Header -->
+  <header class="no-print bg-slate-900 text-white border-b border-slate-800">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-blue-600 text-white shadow-sm">
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-bold tracking-tight">Scam &amp; Fraud Refund Claim Form</h1>
+          <p class="text-xs sm:text-sm text-slate-300">Document unauthorized or fraudulent transactions for dispute &amp; recovery</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 self-start sm:self-auto">
+        <button id="btn-fill-sample" type="button" class="rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-medium text-slate-200 hover:bg-slate-700 transition-colors">
+          Fill Sample
+        </button>
+        <button id="btn-clear-form" type="button" class="rounded-lg border border-slate-700 bg-transparent px-3 py-1.5 text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
+          Clear
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- Form Container -->
+    <div id="form-container" class="no-print">
+      <!-- Progress Bar & Step Tabs -->
+      <div class="mb-6 bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+        <div class="flex items-center justify-between text-xs font-medium text-slate-500 mb-2">
+          <span id="step-label">Step 1 of 4: Claimant Information</span>
+          <span id="draft-status" class="text-emerald-600 hidden">Draft saved</span>
+        </div>
+        <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden mb-4">
+          <div id="progress-bar" class="bg-blue-600 h-full rounded-full transition-all duration-300" style="width: 25%;"></div>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <button type="button" data-step-nav="1" class="step-tab flex items-center justify-center gap-1.5 rounded-lg py-2 px-2 text-xs sm:text-sm font-medium transition-colors bg-blue-50 text-blue-700 border border-blue-200">
+            <span class="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-600 text-white text-xs">1</span>
+            <span class="truncate">Your Info</span>
+          </button>
+          <button type="button" data-step-nav="2" class="step-tab flex items-center justify-center gap-1.5 rounded-lg py-2 px-2 text-xs sm:text-sm font-medium transition-colors bg-slate-50 text-slate-600 border border-slate-200 hover:bg-slate-100">
+            <span class="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-slate-300 text-slate-700 text-xs">2</span>
+            <span class="truncate">Account Details</span>
+          </button>
+          <button type="button" data-step-nav="3" class="step-tab flex items-center justify-center gap-1.5 rounded-lg py-2 px-2 text-xs sm:text-sm font-medium transition-colors bg-slate-50 text-slate-600 border border-slate-200 hover:bg-slate-100">
+            <span class="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-slate-300 text-slate-700 text-xs">3</span>
+            <span class="truncate">Transaction</span>
+          </button>
+          <button type="button" data-step-nav="4" class="step-tab flex items-center justify-center gap-1.5 rounded-lg py-2 px-2 text-xs sm:text-sm font-medium transition-colors bg-slate-50 text-slate-600 border border-slate-200 hover:bg-slate-100">
+            <span class="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-slate-300 text-slate-700 text-xs">4</span>
+            <span class="truncate">Evidence &amp; Sign</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Form Card -->
+      <form id="refund-form" novalidate class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+
+        <!-- STEP 1: Claimant Details -->
+        <section id="step-1" class="p-5 sm:p-7 space-y-5">
+          <div class="border-b border-slate-100 pb-3">
+            <h2 class="text-base sm:text-lg font-semibold text-slate-900">1. Claimant Information</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Provide your contact details so the dispute team or authority can reach you.</p>
+          </div>
+
+          <!-- Full Legal Name -->
+          <div class="space-y-2">
+            <p class="text-sm font-medium text-slate-700">Full Legal Name</p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label for="firstName" class="block text-xs font-medium text-slate-600 mb-1">First Name <span class="text-red-500">*</span></label>
+                <input id="firstName" name="firstName" type="text" required placeholder="e.g., Jordan"
+                  class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition" />
+                <p class="error-msg hidden text-xs text-red-600 mt-1" data-error-for="firstName"></p>
+              </div>
+              <div>
+                <label for="middleName" class="block text-xs font-medium text-slate-600 mb-1">Middle Name</label>
+                <input id="middleName" name="middleName" type="text" placeholder="Optional"
+                  class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition" />
+              </div>
+              <div>
+                <label for="lastName" class="block text-xs font-medium text-slate-600 mb-1">Last Name <span class="text-red-500">*</span></label>
+                <input id="lastName" name="lastName" type="text" required placeholder="e.g., Taylor"
+                  class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition" />
+                <p class="error-msg hidden text-xs text-red-600 mt-1" data-error-for="lastName"></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact Numbers & Email -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label for="email" class="block text-sm font-medium text-slate-700 mb-1">Email Address <span class="text-red-500">*</span></label>
+              <input id="email" name="email" type="email" required placeholder="you@example.com"
+                class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition" />
+              <p class="error-msg hidden text-xs text-red-600 mt-1" data-error-for="email"></p>
+            </div>
+
+            <div>
+              <label for="phone" class="block text-sm font-medium text-slate-700 mb-1">Phone Number <span class="text-red-500">*</span></label>
+              <input id="phone" name="phone" type="tel" required placeholder="+1 (555) 234-5678"
+                class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition" />
+              <p class="error-msg hidden text-xs text-red-600 mt-1" data-error-for="phone"></p>
+            </div>
+
+            <div>
+              <label for="telephone" class="block text-sm font-medium text-slate-700 mb-1">Telephone Number</label>
+              <input id="telephone" name="telephone" type="tel" placeholder="Optional landline / alt"
+                class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition" />
+            </div>
+          </div>
+
+          <!-- Mailing / Street Address -->
+          <div class="space-y-3 pt-1">
+            <p class="text-sm font-medium text-slate-700">Mailing Address</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="street1" class="block text-xs font-medium text-slate-600 mb-1">Street Address 1</label>
+                <input id="street1" name="street1" type="text" placeholder="Street address, P.O. box"
+                  class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition" />
+              </div>
+              <div>
+                <label for="street2" class="block text-xs font-medium text-slate-600 mb-1">Street Address 2</label>
+                <input id="street2" name="street2" type="text" placeholder="Apartment, suite, unit, building, floor"
+                  class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label for="city" class="block text-xs font-medium text-slate-600 mb-1">City</label>
+                <input id="city" name="city" type="text" placeholder="e.g., Atlanta"
+                  class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition" />
+              </div>
+              <div>
+                <label for="state" class="block text-xs font-medium text-slate-600 mb-1">State / Province / Region</label>
+                <input id="state" name="state" type="text" placeholder="e.g., GA"
+                  class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition" />
+              </div>
+              <div>
+                <label for="zip" class="block text-xs font-medium text-slate-600 mb-1">Zip / Postal Code</label>
+                <input id="zip" name="zip" type="text" placeholder="e.g., 30303"
+                  class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition" />
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label for="contactPreference" class="block text-sm font-medium text-slate-700 mb-1">Preferred Contact Method</label>
+            <select id="contactPreference" name="contactPreference"
+              class="w-full sm:w-1/2 rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition">
+              <option value="Email">Email</option>
+              <option value="Phone Call">Phone Call</option>
+              <option value="SMS / Text">SMS / Text</option>
+            </select>
+          </div>
+        </section>
+
+        <!-- STEP 2: Account Details -->
+        <section id="step-2" class="hidden p-5 sm:p-7 space-y-5">
+          <div class="border-b border-slate-100 pb-3">
+            <h2 class="text-base sm:text-lg font-semibold text-slate-900">2. Account Details</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Enter the bank or payment account details for refund processing and verification.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="accountHolderName" class="block text-sm font-medium text-slate-700 mb-1">Account Holder Name <span class="text-red-500">*</span></label>
+              <input id="accountHolderName" name="accountHolderName" type="text" required placeholder="Name as shown on bank account"
+                class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition" />
+              <p class="error-msg hidden text-xs text-red-600 mt-1" data-error-for="accountHolderName"></p>
+            </div>
+
+            <div>
+              <label for="bankName" class="block text-sm font-medium text-slate-700 mb-1">Bank / Financial Institution Name <span class="text-red-500">*</span></label>
+              <select id="bankName" name="bankName" required
+                class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition">
+                <option value="">Select your USA bank...</option>
+                <option value="Ally Bank">Ally Bank</option>
+                <option value="American Express National Bank">American Express National Bank</option>
+                <option value="Bank of America">Bank of America</option>
+                <option value="BMO Bank">BMO Bank</option>
+                <option value="Capital One">Capital One</option>
+                <option value="Charles Schwab Bank">Charles Schwab Bank</option>
+                <option value="Chime (The Bancorp / Stride Bank)">Chime (The Bancorp / Stride Bank)</option>
+                <option value="Citibank">Citibank</option>
+                <option value="Citizens Bank">Citizens Bank</option>
+                <option value="Discover Bank">Discover Bank</option>
+                <option value="Fidelity Cash Management">Fidelity Cash Management</option>
+                <option value="Fifth Third Bank">Fifth Third Bank</option>
+                <option value="First Citizens Bank">First Citizens Bank</option>
+                <option value="Goldman Sachs (Marcus)">Goldman Sachs (Marcus)</option>
+                <option value="HSBC Bank USA">HSBC Bank USA</option>
+                <option value="Huntington National Bank">Huntington National Bank</option>
+                <option value="JPMorgan Chase Bank">JPMorgan Chase Bank</option>
+                <option value="KeyBank">KeyBank</option>
+                <option value="M&amp;T Bank">M&amp;T Bank</option>
+                <option value="Navy Federal Credit Union">Navy Federal Credit Union</option>
+                <option value="PNC Bank">PNC Bank</option>
+                <option value="Regions Bank">Regions Bank</option>
+                <option value="Santander Bank">Santander Bank</option>
+                <option value="SoFi Bank">SoFi Bank</option>
+                <option value="Synchrony Bank">Synchrony Bank</option>
+                <option value="TD Bank">TD Bank</option>
+                <option value="Truist Bank">Truist Bank</option>
+                <option value="U.S. Bank">U.S. Bank</option>
+                <option value="USAA Federal Savings Bank">USAA Federal Savings Bank</option>
+                <option value="Webster Bank">Webster Bank</option>
+                <option value="Wells Fargo">Wells Fargo</option>
+                <option value="Other">Other (Enter bank name manually)</option>
+              </select>
+              <div id="otherBankWrapper" class="hidden mt-2">
+                <input id="otherBankName" name="otherBankName" type="text" placeholder="Enter your bank or credit union name"
+                  class="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition" />
+              </div>
+              <p class="error-msg hidden text-xs text-red-600 mt-1" data-error-for="bankName"></p>
+            </div>
+
+            <div>
+              <label for="accountType" class="block text-sm font-medium text-slate-700 mb-1">Account Type <span class="text-red-500">*</span></label>
+              <select id="accountType" name="accountType" required
+                class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition">
+                <option value="">Select account type...</option>
+                <option value="Checking Account">Checking Account</option>
+                <option value="Savings Account">Savings Account</option>
+                <option value="Business Account">Business Account</option>
+                <option value="Credit Card Account">Credit Card Account</option>
+                <option value="Digital Wallet / PayPal">Digital Wallet / PayPal</option>
+                <option value="Other">Other</option>
+              </select>
+              <p class="error-msg hidden text-xs text-red-600 mt-1" data-error-for="accountType"></p>
+            </div>
+
+            <div>
+              <label for="accountNumber" class="block text-sm font-medium text-slate-700 mb-1">Account Number <span class="text-red-500">*</span></label>
+              <input id="accountNumber" name="accountNumber" type="text" required placeholder="Enter bank or account number"
+                class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm font-mono focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition" />
+              <p class="error-msg hidden text-xs text-red-600 mt-1" data-error-for="accountNumber"></p>
+            </div>
+
+            <div>
+              <label for="routingCode" class="block text-sm font-medium text-slate-700 mb-1">Routing / IFSC / SWIFT / Sort Code</label>
+              <input id="routingCode" name="routingCode" type="text" placeholder="e.g., 021000021 or HDFC0001234"
+                class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm font-mono focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition" />
+            </div>
+
+            <div>
+              <label for="cardLast4" class="block text-sm font-medium text-slate-700 mb-1">Card Last 4 Digits (if applicable)</label>
+              <input id="cardLast4" name="cardLast4" type="text" maxlength="4" placeholder="e.g., 4242"
+                class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm font-mono focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition" />
+            </div>
+          </div>
+
+          <div>
+            <label for="branchAddress" class="block text-sm font-medium text-slate-700 mb-1">Bank Branch / Account Notes (optional)</label>
+            <input id="branchAddress" name="branchAddress" type="text" placeholder="e.g., Downtown Branch or PayPal email"
+              class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition" />
+          </div>
+        </section>
+
+        <!-- STEP 3: Scam & Transaction Details -->
+        <section id="step-3" class="hidden p-5 sm:p-7 space-y-5">
+          <div class="border-b border-slate-100 pb-3">
+            <h2 class="text-base sm:text-lg font-semibold text-slate-900">3. Scam &amp; Transaction Details</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Enter the exact details of the fraudulent charge, transfer, or merchant.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="scamType" class="block text-sm font-medium text-slate-700 mb-1">Scam / Fraud Category <span class="text-red-500">*</span></label>
+              <select id="scamType" name="scamType" required
+                class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition">
+                <option value="">Select category...</option>
+                <option value="Online Shopping / Non-Delivery">Online Shopping / Non-Delivery</option>
+                <option value="Phishing / Unauthorized Charge">Phishing / Unauthorized Charge</option>
+                <option value="Investment / Crypto Scam">Investment / Crypto Scam</option>
+                <option value="Tech Support / Impersonation">Tech Support / Impersonation</option>
+                <option value="Job / Advance Fee Scam">Job / Advance Fee Scam</option>
+                <option value="Romance / Social Engineering">Romance / Social Engineering</option>
+                <option value="Other Fraud">Other Fraud</option>
+              </select>
+              <p class="error-msg hidden text-xs text-red-600 mt-1" data-error-for="scamType"></p>
+            </div>
+
+            <div>
+              <label for="merchantName" class="block text-sm font-medium text-slate-700 mb-1">Merchant / Scammer Name or URL <span class="text-red-500">*</span></label>
+              <input id="merchantName" name="merchantName" type="text" required placeholder="e.g., FakeStoreXYZ.com or caller alias"
+                class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition" />
+              <p class="error-msg hidden text-xs text-red-600 mt-1" data-error-for="merchantName"></p>
+            </div>
+
+            <div>
+              <label for="transactionDate" class="block text-sm font-medium text-slate-700 mb-1">Transaction Date <span class="text-red-500">*</span></label>
+              <input id="transactionDate" name="transactionDate" type="date" required
+                class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition" />
+              <p class="error-msg hidden text-xs text-red-600 mt-1" data-error-for="transactionDate"></p>
+            </div>
+
+            <div>
+              <label for="amount" class="block text-sm font-medium text-slate-700 mb-1">Amount Lost / Refund Requested <span class="text-red-500">*</span></label>
+              <div class="flex rounded-lg border border-slate-300 overflow-hidden focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-200 transition">
+                <select id="currency" name="currency" aria-label="Currency"
+                  class="bg-slate-50 border-r border-slate-300 px-2.5 py-2.5 text-sm font-medium text-slate-700 outline-none">
+                  <option value="USD">USD ($)</option>
+                  <option value="AUD">AUD ($)</option>
+                  <option value="NZD">NZD ($)</option>
+                  <option value="GBP">GBP (£)</option>
+                  <option value="EUR">EUR (€)</option>
+                  <option value="INR">INR (₹)</option>
+                </select>
+                <input id="amount" name="amount" type="number" step="0.01" min="0.01" required placeholder="0.00"
+                  class="w-full px-3.5 py-2.5 text-sm outline-none" />
+              </div>
+              <p class="error-msg hidden text-xs text-red-600 mt-1" data-error-for="amount"></p>
+            </div>
+
+            <div>
+              <label for="paymentMethod" class="block text-sm font-medium text-slate-700 mb-1">Payment Method Used <span class="text-red-500">*</span></label>
+              <select id="paymentMethod" name="paymentMethod" required
+                class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition">
+                <option value="">Select payment method...</option>
+                <option value="Credit Card">Credit Card</option>
+                <option value="Debit Card">Debit Card</option>
+                <option value="Bank / Wire Transfer">Bank / Wire Transfer</option>
+                <option value="Peer-to-Peer (Zelle / Venmo / CashApp)">Peer-to-Peer (Zelle / Venmo / CashApp)</option>
+                <option value="PayPal">PayPal</option>
+                <option value="Cryptocurrency">Cryptocurrency</option>
+                <option value="Gift Card">Gift Card</option>
+              </select>
+              <p class="error-msg hidden text-xs text-red-600 mt-1" data-error-for="paymentMethod"></p>
+            </div>
+
+            <div>
+              <label for="transactionId" class="block text-sm font-medium text-slate-700 mb-1">Transaction / Reference ID</label>
+              <input id="transactionId" name="transactionId" type="text" placeholder="e.g., TXN-9843210 or Invoice #"
+                class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition" />
+            </div>
+          </div>
+
+          <div>
+            <label for="institutionName" class="block text-sm font-medium text-slate-700 mb-1">Bank, Card Issuer, or Payment Platform</label>
+            <input id="institutionName" name="institutionName" type="text" placeholder="e.g., Chase Bank, Visa, PayPal"
+              class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition" />
+          </div>
+        </section>
+
+        <!-- STEP 4: Incident Description, Evidence & Declaration -->
+        <section id="step-4" class="hidden p-5 sm:p-7 space-y-5">
+          <div class="border-b border-slate-100 pb-3">
+            <h2 class="text-base sm:text-lg font-semibold text-slate-900">4. Incident Summary, Evidence &amp; Declaration</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Describe what occurred and confirm what supporting records you have.</p>
+          </div>
+
+          <div>
+            <label for="description" class="block text-sm font-medium text-slate-700 mb-1">Detailed Description of Incident <span class="text-red-500">*</span></label>
+            <textarea id="description" name="description" rows="4" required
+              placeholder="Explain how contact was made, what was promised or charged, when you noticed the scam, and any attempts made to contact the seller..."
+              class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition"></textarea>
+            <p class="error-msg hidden text-xs text-red-600 mt-1" data-error-for="description"></p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="bg-slate-50 rounded-lg border border-slate-200 p-4">
+              <p class="text-sm font-medium text-slate-800 mb-2.5">Supporting Evidence Available</p>
+              <div class="space-y-2 text-sm text-slate-700">
+                <label class="flex items-center gap-2.5 cursor-pointer">
+                  <input type="checkbox" name="evidence" value="Bank / Card Statement" class="h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500" />
+                  <span>Bank or card statement</span>
+                </label>
+                <label class="flex items-center gap-2.5 cursor-pointer">
+                  <input type="checkbox" name="evidence" value="Receipts / Order Confirmation" class="h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500" />
+                  <span>Receipts / order confirmation</span>
+                </label>
+                <label class="flex items-center gap-2.5 cursor-pointer">
+                  <input type="checkbox" name="evidence" value="Screenshots / Chat Logs" class="h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500" />
+                  <span>Screenshots / chat logs / emails</span>
+                </label>
+                <label class="flex items-center gap-2.5 cursor-pointer">
+                  <input type="checkbox" name="evidence" value="Phone / Call Records" class="h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500" />
+                  <span>Phone / call records</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="bg-slate-50 rounded-lg border border-slate-200 p-4 space-y-3">
+              <p class="text-sm font-medium text-slate-800">Prior Reports Filed</p>
+              <div class="space-y-2 text-sm text-slate-700">
+                <label class="flex items-center gap-2.5 cursor-pointer">
+                  <input type="checkbox" name="reportedTo" value="Bank / Card Issuer" class="h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500" />
+                  <span>Reported to bank / card issuer</span>
+                </label>
+                <label class="flex items-center gap-2.5 cursor-pointer">
+                  <input type="checkbox" name="reportedTo" value="Local Police" class="h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500" />
+                  <span>Reported to local police</span>
+                </label>
+                <label class="flex items-center gap-2.5 cursor-pointer">
+                  <input type="checkbox" name="reportedTo" value="FTC / IC3 / Consumer Agency" class="h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500" />
+                  <span>Reported to FTC / IC3 / national agency</span>
+                </label>
+              </div>
+              <div>
+                <label for="caseNumber" class="block text-xs font-medium text-slate-600 mb-1">Existing Police / Bank Case # (optional)</label>
+                <input id="caseNumber" name="caseNumber" type="text" placeholder="e.g., CASE-2026-4412"
+                  class="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition" />
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-lg border border-blue-200 bg-blue-50/70 p-4 space-y-3">
+            <label class="flex items-start gap-2.5 cursor-pointer text-sm text-slate-800">
+              <input id="declaration" name="declaration" type="checkbox" required class="mt-0.5 h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500" />
+              <span>I certify that the information provided in this refund claim is true and accurate to the best of my knowledge, and that the transaction(s) described were unauthorized or induced by fraud. <span class="text-red-500">*</span></span>
+            </label>
+            <p class="error-msg hidden text-xs text-red-600" data-error-for="declaration"></p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+              <div>
+                <label for="signature" class="block text-xs font-medium text-slate-700 mb-1">Typed Signature <span class="text-red-500">*</span></label>
+                <input id="signature" name="signature" type="text" required placeholder="Type your full name"
+                  class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm italic focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition" />
+                <p class="error-msg hidden text-xs text-red-600 mt-1" data-error-for="signature"></p>
+              </div>
+              <div>
+                <label for="signDate" class="block text-xs font-medium text-slate-700 mb-1">Date</label>
+                <input id="signDate" name="signDate" type="date"
+                  class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Form Footer Navigation -->
+        <div class="bg-slate-50 border-t border-slate-200 px-5 sm:px-7 py-4 flex items-center justify-between gap-3">
+          <button id="btn-prev" type="button" class="hidden rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 transition-colors">
+            ← Back
+          </button>
+          <div class="ml-auto flex items-center gap-3">
+            <button id="btn-next" type="button" class="rounded-lg bg-blue-600 px-5 py-2 text-sm font-semibold text-white hover:bg-blue-700 shadow-sm transition-colors">
+              Continue →
+            </button>
+            <button id="btn-submit" type="submit" class="hidden rounded-lg bg-emerald-600 px-5 py-2 text-sm font-semibold text-white hover:bg-emerald-700 shadow-sm transition-colors">
+              Generate Refund Claim
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <!-- Generated Claim Summary View (Shown after Submit) -->
+    <div id="summary-container" class="hidden space-y-5">
+      <div class="no-print flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-emerald-50 border border-emerald-200 rounded-xl p-4">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-white font-bold">✓</span>
+          <div>
+            <p class="text-sm font-semibold text-emerald-900">Refund Claim Generated</p>
+            <p class="text-xs text-emerald-700">Save, print, or copy this record to submit to your bank, card issuer, or fraud reporting agency.</p>
+          </div>
+        </div>
+        <button id="btn-edit-claim" type="button" class="self-start sm:self-auto rounded-lg border border-emerald-300 bg-white px-3.5 py-1.5 text-xs font-semibold text-emerald-800 hover:bg-emerald-100 transition-colors">
+          Edit Form
+        </button>
+      </div>
+
+      <!-- Printable Claim Document -->
+      <article id="printable-claim" class="print-only-clean bg-white rounded-xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b border-slate-200 pb-5">
+          <div>
+            <span class="inline-block rounded-md bg-slate-900 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-white mb-2">Fraud &amp; Refund Claim</span>
+            <h2 class="text-xl font-bold text-slate-900">Dispute &amp; Reimbursement Request</h2>
+          </div>
+          <div class="text-left sm:text-right text-xs text-slate-600 space-y-0.5">
+            <p><span class="font-semibold text-slate-800">Reference ID:</span> <span id="sum-ref-id" class="font-mono font-semibold text-blue-700"></span></p>
+            <p><span class="font-semibold text-slate-800">Generated:</span> <span id="sum-generated-at"></span></p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 text-sm">
+          <div class="space-y-2">
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500">Claimant Details</h3>
+            <p><span class="text-slate-500">Name:</span> <span id="sum-fullName" class="font-medium text-slate-900"></span></p>
+            <p><span class="text-slate-500">Email:</span> <span id="sum-email" class="font-medium text-slate-900"></span></p>
+            <p><span class="text-slate-500">Phone:</span> <span id="sum-phone" class="font-medium text-slate-900"></span></p>
+            <p><span class="text-slate-500">Telephone:</span> <span id="sum-telephone" class="font-medium text-slate-900"></span></p>
+            <p><span class="text-slate-500">Address:</span> <span id="sum-location" class="font-medium text-slate-900"></span></p>
+            <p><span class="text-slate-500">Preferred Contact:</span> <span id="sum-contact" class="font-medium text-slate-900"></span></p>
+          </div>
+
+          <div class="space-y-2">
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500">Transaction &amp; Fraud Details</h3>
+            <p><span class="text-slate-500">Category:</span> <span id="sum-scamType" class="font-medium text-slate-900"></span></p>
+            <p><span class="text-slate-500">Merchant / Entity:</span> <span id="sum-merchant" class="font-medium text-slate-900"></span></p>
+            <p><span class="text-slate-500">Date:</span> <span id="sum-date" class="font-medium text-slate-900"></span></p>
+            <p><span class="text-slate-500">Amount Requested:</span> <span id="sum-amount" class="font-bold text-red-700"></span></p>
+            <p><span class="text-slate-500">Payment Method:</span> <span id="sum-paymentMethod" class="font-medium text-slate-900"></span></p>
+            <p><span class="text-slate-500">Institution:</span> <span id="sum-institution" class="font-medium text-slate-900"></span></p>
+            <p><span class="text-slate-500">Transaction ID:</span> <span id="sum-txnId" class="font-mono text-slate-900"></span></p>
+          </div>
+        </div>
+
+        <div class="border-t border-slate-100 pt-4 text-sm">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Refund / Account Details</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5 bg-slate-50 rounded-lg p-3.5 border border-slate-200">
+            <p><span class="text-slate-500">Account Holder:</span> <span id="sum-accountHolderName" class="font-medium text-slate-900"></span></p>
+            <p><span class="text-slate-500">Bank / Institution:</span> <span id="sum-bankName" class="font-medium text-slate-900"></span></p>
+            <p><span class="text-slate-500">Account Type:</span> <span id="sum-accountType" class="font-medium text-slate-900"></span></p>
+            <p><span class="text-slate-500">Account Number:</span> <span id="sum-accountNumber" class="font-mono font-medium text-slate-900"></span></p>
+            <p><span class="text-slate-500">Routing / IFSC / SWIFT:</span> <span id="sum-routingCode" class="font-mono text-slate-900"></span></p>
+            <p><span class="text-slate-500">Card Last 4:</span> <span id="sum-cardLast4" class="font-mono text-slate-900"></span></p>
+          </div>
+        </div>
+
+        <div class="border-t border-slate-100 pt-4 space-y-2 text-sm">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500">Incident Narrative</h3>
+          <p id="sum-description" class="text-slate-800 whitespace-pre-line leading-relaxed bg-slate-50 rounded-lg p-3.5 border border-slate-200"></p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 border-t border-slate-100 pt-4 text-sm">
+          <div>
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Supporting Evidence</h3>
+            <p id="sum-evidence" class="text-slate-800"></p>
+          </div>
+          <div>
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Prior Reports &amp; Case #</h3>
+            <p id="sum-reports" class="text-slate-800"></p>
+          </div>
+        </div>
+
+        <div class="border-t border-slate-200 pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm">
+          <p class="text-slate-600">Signed: <span id="sum-signature" class="font-semibold italic text-slate-900"></span></p>
+          <p class="text-slate-600">Date: <span id="sum-signDate" class="font-medium text-slate-900"></span></p>
+        </div>
+      </article>
+
+      <!-- Tailored Next Steps -->
+      <div class="no-print bg-blue-50 border border-blue-200 rounded-xl p-5 space-y-2">
+        <h3 class="text-sm font-semibold text-blue-950">Recommended Next Steps for Your Payment Method</h3>
+        <p id="next-steps-text" class="text-sm text-blue-900 leading-relaxed"></p>
+      </div>
+
+      <!-- Export Action Buttons -->
+      <div class="no-print flex flex-wrap items-center gap-3">
+        <button id="btn-print" type="button" class="inline-flex items-center gap-2 rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-slate-800 transition-colors">
+          Print / Save PDF
+        </button>
+        <button id="btn-copy" type="button" class="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition-colors">
+          Copy Summary Text
+        </button>
+        <button id="btn-download-json" type="button" class="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition-colors">
+          Download JSON
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'reportfraud_refund_claim_draft_v1';
+      let currentStep = 1;
+      let latestClaim = null;
+
+      const form = document.getElementById('refund-form');
+      const formContainer = document.getElementById('form-container');
+      const summaryContainer = document.getElementById('summary-container');
+      const progressBar = document.getElementById('progress-bar');
+      const stepLabel = document.getElementById('step-label');
+      const draftStatus = document.getElementById('draft-status');
+      const btnPrev = document.getElementById('btn-prev');
+      const btnNext = document.getElementById('btn-next');
+      const btnSubmit = document.getElementById('btn-submit');
+
+      const stepTitles = {
+        1: 'Step 1 of 4: Claimant Information',
+        2: 'Step 2 of 4: Account Details',
+        3: 'Step 3 of 4: Scam & Transaction Details',
+        4: 'Step 4 of 4: Evidence & Declaration'
+      };
+
+      function showToast(message, isError = false) {
+        const toast = document.getElementById('toast');
+        const toastMsg = document.getElementById('toast-message');
+        const toastIcon = document.getElementById('toast-icon');
+        toastMsg.textContent = message;
+        toastIcon.textContent = isError ? '!' : '✓';
+        toastIcon.className = isError
+          ? 'inline-flex h-5 w-5 items-center justify-center rounded-full bg-red-500 text-xs text-white'
+          : 'inline-flex h-5 w-5 items-center justify-center rounded-full bg-emerald-500 text-xs text-white';
+        toast.classList.remove('hidden');
+        toast.classList.add('flex');
+        clearTimeout(window.__toastTimer);
+        window.__toastTimer = setTimeout(() => {
+          toast.classList.add('hidden');
+          toast.classList.remove('flex');
+        }, 3000);
+      }
+
+      function setDefaultDates() {
+        const signDate = document.getElementById('signDate');
+        if (!signDate.value) {
+          signDate.value = new Date().toISOString().split('T')[0];
+        }
+      }
+
+      function goToStep(step) {
+        currentStep = step;
+        [1, 2, 3, 4].forEach((s) => {
+          document.getElementById(`step-${s}`).classList.toggle('hidden', s !== step);
+        });
+
+        progressBar.style.width = `${(step / 4) * 100}%`;
+        stepLabel.textContent = stepTitles[step];
+
+        document.querySelectorAll('.step-tab').forEach((tab) => {
+          const tabStep = Number(tab.getAttribute('data-step-nav'));
+          const badge = tab.querySelector('span:first-child');
+          if (tabStep === step) {
+            tab.className = 'step-tab flex items-center justify-center gap-1.5 rounded-lg py-2 px-2 text-xs sm:text-sm font-medium transition-colors bg-blue-50 text-blue-700 border border-blue-200';
+            badge.className = 'inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-600 text-white text-xs';
+          } else if (tabStep < step) {
+            tab.className = 'step-tab flex items-center justify-center gap-1.5 rounded-lg py-2 px-2 text-xs sm:text-sm font-medium transition-colors bg-emerald-50 text-emerald-700 border border-emerald-200';
+            badge.className = 'inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-white text-xs';
+          } else {
+            tab.className = 'step-tab flex items-center justify-center gap-1.5 rounded-lg py-2 px-2 text-xs sm:text-sm font-medium transition-colors bg-slate-50 text-slate-600 border border-slate-200 hover:bg-slate-100';
+            badge.className = 'inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-slate-300 text-slate-700 text-xs';
+          }
+        });
+
+        btnPrev.classList.toggle('hidden', step === 1);
+        btnNext.classList.toggle('hidden', step === 4);
+        btnSubmit.classList.toggle('hidden', step !== 4);
+      }
+
+      function setFieldError(name, message) {
+        const errEl = document.querySelector(`[data-error-for="${name}"]`);
+        const inputEl = document.getElementById(name);
+        if (errEl) {
+          if (message) {
+            errEl.textContent = message;
+            errEl.classList.remove('hidden');
+            if (inputEl) inputEl.classList.add('border-red-500');
+          } else {
+            errEl.textContent = '';
+            errEl.classList.add('hidden');
+            if (inputEl) inputEl.classList.remove('border-red-500');
+          }
+        }
+      }
+
+      function validateStep(step) {
+        let valid = true;
+        if (step === 1) {
+          const firstName = document.getElementById('firstName').value.trim();
+          const lastName = document.getElementById('lastName').value.trim();
+          const email = document.getElementById('email').value.trim();
+          const phone = document.getElementById('phone').value.trim();
+
+          if (!firstName) { setFieldError('firstName', 'Please enter your first name.'); valid = false; }
+          else setFieldError('firstName', '');
+
+          if (!lastName) { setFieldError('lastName', 'Please enter your last name.'); valid = false; }
+          else setFieldError('lastName', '');
+
+          if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            setFieldError('email', 'Please enter a valid email address.'); valid = false;
+          } else setFieldError('email', '');
+
+          if (!phone || phone.replace(/\D/g, '').length < 7) {
+            setFieldError('phone', 'Please enter a valid phone number.'); valid = false;
+          } else setFieldError('phone', '');
+        }
+
+        if (step === 2) {
+          const accountHolderName = document.getElementById('accountHolderName').value.trim();
+          const bankSelect = document.getElementById('bankName').value;
+          const otherBankName = document.getElementById('otherBankName').value.trim();
+          const accountType = document.getElementById('accountType').value;
+          const accountNumber = document.getElementById('accountNumber').value.trim();
+
+          if (!accountHolderName) { setFieldError('accountHolderName', 'Enter the account holder name.'); valid = false; }
+          else setFieldError('accountHolderName', '');
+
+          if (!bankSelect) { setFieldError('bankName', 'Select your bank or financial institution.'); valid = false; }
+          else if (bankSelect === 'Other' && !otherBankName) { setFieldError('bankName', 'Please enter your bank name.'); valid = false; }
+          else setFieldError('bankName', '');
+
+          if (!accountType) { setFieldError('accountType', 'Select an account type.'); valid = false; }
+          else setFieldError('accountType', '');
+
+          if (!accountNumber || accountNumber.length < 4) { setFieldError('accountNumber', 'Enter a valid account number.'); valid = false; }
+          else setFieldError('accountNumber', '');
+        }
+
+        if (step === 3) {
+          const scamType = document.getElementById('scamType').value;
+          const merchantName = document.getElementById('merchantName').value.trim();
+          const transactionDate = document.getElementById('transactionDate').value;
+          const amount = parseFloat(document.getElementById('amount').value);
+          const paymentMethod = document.getElementById('paymentMethod').value;
+
+          if (!scamType) { setFieldError('scamType', 'Select a scam category.'); valid = false; }
+          else setFieldError('scamType', '');
+
+          if (!merchantName) { setFieldError('merchantName', 'Enter the merchant or scammer name/URL.'); valid = false; }
+          else setFieldError('merchantName', '');
+
+          if (!transactionDate) { setFieldError('transactionDate', 'Select the transaction date.'); valid = false; }
+          else setFieldError('transactionDate', '');
+
+          if (isNaN(amount) || amount <= 0) { setFieldError('amount', 'Enter an amount greater than 0.'); valid = false; }
+          else setFieldError('amount', '');
+
+          if (!paymentMethod) { setFieldError('paymentMethod', 'Select the payment method used.'); valid = false; }
+          else setFieldError('paymentMethod', '');
+        }
+
+        if (step === 4) {
+          const description = document.getElementById('description').value.trim();
+          const declaration = document.getElementById('declaration').checked;
+          const signature = document.getElementById('signature').value.trim();
+
+          if (description.length < 15) {
+            setFieldError('description', 'Please provide at least a brief description (15+ characters).');
+            valid = false;
+          } else setFieldError('description', '');
+
+          if (!declaration) {
+            setFieldError('declaration', 'You must confirm the declaration before generating the claim.');
+            valid = false;
+          } else setFieldError('declaration', '');
+
+          if (!signature) {
+            setFieldError('signature', 'Please type your full name as your signature.');
+            valid = false;
+          } else setFieldError('signature', '');
+        }
+
+        if (!valid) showToast('Please fix the highlighted fields.', true);
+        return valid;
+      }
+
+      function collectFormData() {
+        const evidence = Array.from(document.querySelectorAll('input[name="evidence"]:checked')).map((el) => el.value);
+        const reportedTo = Array.from(document.querySelectorAll('input[name="reportedTo"]:checked')).map((el) => el.value);
+        const firstName = document.getElementById('firstName').value.trim();
+        const middleName = document.getElementById('middleName').value.trim();
+        const lastName = document.getElementById('lastName').value.trim();
+        const fullName = [firstName, middleName, lastName].filter(Boolean).join(' ');
+        const street1 = document.getElementById('street1').value.trim();
+        const street2 = document.getElementById('street2').value.trim();
+        const city = document.getElementById('city').value.trim();
+        const state = document.getElementById('state').value.trim();
+        const zip = document.getElementById('zip').value.trim();
+        const addressParts = [
+          street1,
+          street2,
+          [city, state, zip].filter(Boolean).join(', ')
+        ].filter(Boolean);
+
+        return {
+          firstName,
+          middleName,
+          lastName,
+          fullName,
+          email: document.getElementById('email').value.trim(),
+          phone: document.getElementById('phone').value.trim(),
+          telephone: document.getElementById('telephone').value.trim(),
+          street1,
+          street2,
+          city,
+          state,
+          zip,
+          location: addressParts.join(', '),
+          contactPreference: document.getElementById('contactPreference').value,
+          accountHolderName: document.getElementById('accountHolderName').value.trim(),
+          bankSelect: document.getElementById('bankName').value,
+          otherBankName: document.getElementById('otherBankName').value.trim(),
+          bankName: document.getElementById('bankName').value === 'Other'
+            ? document.getElementById('otherBankName').value.trim()
+            : document.getElementById('bankName').value,
+          accountType: document.getElementById('accountType').value,
+          accountNumber: document.getElementById('accountNumber').value.trim(),
+          routingCode: document.getElementById('routingCode').value.trim(),
+          cardLast4: document.getElementById('cardLast4').value.trim(),
+          branchAddress: document.getElementById('branchAddress').value.trim(),
+          scamType: document.getElementById('scamType').value,
+          merchantName: document.getElementById('merchantName').value.trim(),
+          transactionDate: document.getElementById('transactionDate').value,
+          currency: document.getElementById('currency').value,
+          amount: document.getElementById('amount').value,
+          paymentMethod: document.getElementById('paymentMethod').value,
+          transactionId: document.getElementById('transactionId').value.trim(),
+          institutionName: document.getElementById('institutionName').value.trim(),
+          description: document.getElementById('description').value.trim(),
+          evidence,
+          reportedTo,
+          caseNumber: document.getElementById('caseNumber').value.trim(),
+          declaration: document.getElementById('declaration').checked,
+          signature: document.getElementById('signature').value.trim(),
+          signDate: document.getElementById('signDate').value
+        };
+      }
+
+      function saveDraft() {
+        try {
+          const data = collectFormData();
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+          draftStatus.classList.remove('hidden');
+        } catch (e) {
+          // Ignore storage restrictions
+        }
+      }
+
+      function loadDraft() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const data = JSON.parse(raw);
+          applyFormData(data);
+          draftStatus.classList.remove('hidden');
+        } catch (e) {
+          // Ignore storage errors
+        }
+      }
+
+      function applyFormData(data) {
+        const fields = [
+          'firstName', 'middleName', 'lastName', 'email', 'phone', 'telephone',
+          'street1', 'street2', 'city', 'state', 'zip', 'contactPreference',
+          'accountHolderName', 'otherBankName', 'accountType', 'accountNumber',
+          'routingCode', 'cardLast4', 'branchAddress',
+          'scamType', 'merchantName', 'transactionDate', 'currency', 'amount',
+          'paymentMethod', 'transactionId', 'institutionName', 'description',
+          'caseNumber', 'signature', 'signDate'
+        ];
+        fields.forEach((f) => {
+          if (data[f] !== undefined && document.getElementById(f)) {
+            document.getElementById(f).value = data[f];
+          }
+        });
+        const bankEl = document.getElementById('bankName');
+        const otherWrap = document.getElementById('otherBankWrapper');
+        if (data.bankSelect !== undefined) {
+          bankEl.value = data.bankSelect;
+        } else if (data.bankName !== undefined) {
+          const hasOption = Array.from(bankEl.options).some((opt) => opt.value === data.bankName);
+          bankEl.value = hasOption ? data.bankName : 'Other';
+          if (!hasOption) document.getElementById('otherBankName').value = data.bankName;
+        }
+        otherWrap.classList.toggle('hidden', bankEl.value !== 'Other');
+        document.getElementById('declaration').checked = Boolean(data.declaration);
+        document.querySelectorAll('input[name="evidence"]').forEach((cb) => {
+          cb.checked = Array.isArray(data.evidence) && data.evidence.includes(cb.value);
+        });
+        document.querySelectorAll('input[name="reportedTo"]').forEach((cb) => {
+          cb.checked = Array.isArray(data.reportedTo) && data.reportedTo.includes(cb.value);
+        });
+      }
+
+      function getNextStepsAdvice(method) {
+        const map = {
+          'Credit Card': 'Contact your credit card issuer immediately and request a chargeback under unauthorized/fraudulent transaction or goods-not-received rules. Attach this claim summary and your supporting screenshots.',
+          'Debit Card': 'Call your bank’s fraud department right away to freeze or replace the card and file a debit card dispute. Prompt reporting helps preserve zero-liability protections.',
+          'Bank / Wire Transfer': 'Contact your bank’s wire/fraud recall team immediately and ask for a SWIFT/wire recall or ACH fraud investigation. Also file a police report and an IC3/FTC report.',
+          'Peer-to-Peer (Zelle / Venmo / CashApp)': 'Report the transaction inside the app and contact your linked bank’s fraud team right away, noting whether the transfer was unauthorized or induced by impersonation.',
+          'PayPal': 'Open a dispute in the PayPal Resolution Center (within 180 days) and escalate to a claim if the seller does not respond. If funded by a card, you can also contact your card issuer.',
+          'Cryptocurrency': 'Record all wallet addresses and transaction hashes, report immediately to local law enforcement and IC3 (ic3.gov) or your national cybercrime portal, and notify the exchange if funds moved through a centralized platform.',
+          'Gift Card': 'Keep the physical card and purchase receipt, contact the gift card issuer’s fraud team immediately to freeze any remaining balance, and report the scam to your local authorities and consumer protection agency.'
+        };
+        return map[method] || 'Submit this claim summary to your payment provider, bank fraud team, and local consumer protection or cybercrime agency along with your supporting evidence.';
+      }
+
+      function renderSummary(data) {
+        const refId = 'RF-' + new Date().getFullYear() + '-' + Math.random().toString(36).substring(2, 8).toUpperCase();
+        const generatedAt = new Date().toLocaleString();
+        latestClaim = { referenceId: refId, generatedAt, ...data };
+
+        document.getElementById('sum-ref-id').textContent = refId;
+        document.getElementById('sum-generated-at').textContent = generatedAt;
+        document.getElementById('sum-fullName').textContent = data.fullName;
+        document.getElementById('sum-email').textContent = data.email;
+        document.getElementById('sum-phone').textContent = data.phone;
+        document.getElementById('sum-telephone').textContent = data.telephone || 'Not provided';
+        document.getElementById('sum-location').textContent = data.location || 'Not provided';
+        document.getElementById('sum-contact').textContent = data.contactPreference;
+        document.getElementById('sum-accountHolderName').textContent = data.accountHolderName;
+        document.getElementById('sum-bankName').textContent = data.bankName;
+        document.getElementById('sum-accountType').textContent = data.accountType;
+        document.getElementById('sum-accountNumber').textContent = data.accountNumber;
+        document.getElementById('sum-routingCode').textContent = data.routingCode || 'Not provided';
+        document.getElementById('sum-cardLast4').textContent = data.cardLast4 || 'N/A';
+        document.getElementById('sum-scamType').textContent = data.scamType;
+        document.getElementById('sum-merchant').textContent = data.merchantName;
+        document.getElementById('sum-date').textContent = data.transactionDate;
+        document.getElementById('sum-amount').textContent = `${data.currency} ${Number(data.amount).toFixed(2)}`;
+        document.getElementById('sum-paymentMethod').textContent = data.paymentMethod;
+        document.getElementById('sum-institution').textContent = data.institutionName || 'Not provided';
+        document.getElementById('sum-txnId').textContent = data.transactionId || 'Not provided';
+        document.getElementById('sum-description').textContent = data.description;
+        document.getElementById('sum-evidence').textContent = data.evidence.length ? data.evidence.join(', ') : 'None selected';
+        const reportsText = data.reportedTo.length ? data.reportedTo.join(', ') : 'None yet';
+        document.getElementById('sum-reports').textContent = data.caseNumber ? `${reportsText} (Case #: ${data.caseNumber})` : reportsText;
+        document.getElementById('sum-signature').textContent = data.signature;
+        document.getElementById('sum-signDate').textContent = data.signDate || new Date().toISOString().split('T')[0];
+        document.getElementById('next-steps-text').textContent = getNextStepsAdvice(data.paymentMethod);
+
+        formContainer.classList.add('hidden');
+        summaryContainer.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      // Event Listeners
+      document.querySelectorAll('.step-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const target = Number(tab.getAttribute('data-step-nav'));
+          if (target < currentStep || validateStep(currentStep)) {
+            goToStep(target);
+          }
+        });
+      });
+
+      document.getElementById('bankName').addEventListener('change', (e) => {
+        const isOther = e.target.value === 'Other';
+        document.getElementById('otherBankWrapper').classList.toggle('hidden', !isOther);
+        if (isOther) document.getElementById('otherBankName').focus();
+      });
+
+      btnPrev.addEventListener('click', () => {
+        if (currentStep > 1) goToStep(currentStep - 1);
+      });
+
+      btnNext.addEventListener('click', () => {
+        if (validateStep(currentStep) && currentStep < 4) {
+          goToStep(currentStep + 1);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      });
+
+      form.addEventListener('input', saveDraft);
+      form.addEventListener('change', saveDraft);
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!validateStep(1) || !validateStep(2) || !validateStep(3) || !validateStep(4)) return;
+        const data = collectFormData();
+        renderSummary(data);
+        showToast('Refund claim generated!');
+      });
+
+      document.getElementById('btn-edit-claim').addEventListener('click', () => {
+        summaryContainer.classList.add('hidden');
+        formContainer.classList.remove('hidden');
+      });
+
+      document.getElementById('btn-print').addEventListener('click', () => {
+        window.print();
+      });
+
+      document.getElementById('btn-copy').addEventListener('click', () => {
+        if (!latestClaim) return;
+        const text = [
+          `FRAUD & REFUND CLAIM (${latestClaim.referenceId})`,
+          `Generated: ${latestClaim.generatedAt}`,
+          `Claimant: ${latestClaim.fullName} | ${latestClaim.email} | Phone: ${latestClaim.phone}${latestClaim.telephone ? ' | Tel: ' + latestClaim.telephone : ''}`,
+          `Address: ${latestClaim.location || 'Not provided'}`,
+          `Account: ${latestClaim.accountHolderName} | ${latestClaim.bankName} (${latestClaim.accountType}) | Acct #: ${latestClaim.accountNumber}${latestClaim.routingCode ? ' | Routing/IFSC: ' + latestClaim.routingCode : ''}`,
+          `Category: ${latestClaim.scamType}`,
+          `Merchant/Entity: ${latestClaim.merchantName}`,
+          `Date: ${latestClaim.transactionDate} | Amount: ${latestClaim.currency} ${Number(latestClaim.amount).toFixed(2)}`,
+          `Payment Method: ${latestClaim.paymentMethod} (${latestClaim.institutionName || 'N/A'})`,
+          `Transaction ID: ${latestClaim.transactionId || 'N/A'}`,
+          `Incident: ${latestClaim.description}`,
+          `Evidence: ${latestClaim.evidence.join(', ') || 'None'}`,
+          `Prior Reports: ${latestClaim.reportedTo.join(', ') || 'None'} ${latestClaim.caseNumber ? '| Case #' + latestClaim.caseNumber : ''}`,
+          `Signed: ${latestClaim.signature} (${latestClaim.signDate})`
+        ].join('\n');
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => {
+            showToast('Claim summary copied to clipboard!');
+          }).catch(() => fallbackCopy(text));
+        } else {
+          fallbackCopy(text);
+        }
+      });
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('Claim summary copied to clipboard!');
+        } catch (err) {
+          showToast('Unable to copy automatically.', true);
+        }
+        document.body.removeChild(ta);
+      }
+
+      document.getElementById('btn-download-json').addEventListener('click', () => {
+        if (!latestClaim) return;
+        const blob = new Blob([JSON.stringify(latestClaim, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${latestClaim.referenceId}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('JSON claim file downloaded.');
+      });
+
+      document.getElementById('btn-fill-sample').addEventListener('click', () => {
+        applyFormData({
+          firstName: 'Jordan',
+          middleName: 'Lee',
+          lastName: 'Taylor',
+          email: 'jordan.taylor@example.com',
+          phone: '+1 (404) 555-0192',
+          telephone: '+1 (404) 555-0144',
+          street1: '123 Peachtree St NE',
+          street2: 'Suite 400',
+          city: 'Atlanta',
+          state: 'GA',
+          zip: '30303',
+          contactPreference: 'Email',
+          accountHolderName: 'Jordan Lee Taylor',
+          bankSelect: 'JPMorgan Chase Bank',
+          otherBankName: '',
+          bankName: 'JPMorgan Chase Bank',
+          accountType: 'Checking Account',
+          accountNumber: '****6789',
+          routingCode: '021000021',
+          cardLast4: '4242',
+          branchAddress: 'Atlanta Midtown Branch',
+          scamType: 'Online Shopping / Non-Delivery',
+          merchantName: 'DirectDealsOutlet-Shop.com',
+          transactionDate: new Date().toISOString().split('T')[0],
+          currency: 'USD',
+          amount: '249.99',
+          paymentMethod: 'Credit Card',
+          transactionId: 'TXN-88412093',
+          institutionName: 'Chase Visa',
+          description: 'Purchased electronics from the website listed above. Received a fake tracking number that never updated, and the merchant stopped responding to emails. Site now shows an error page.',
+          evidence: ['Bank / Card Statement', 'Receipts / Order Confirmation', 'Screenshots / Chat Logs'],
+          reportedTo: ['Bank / Card Issuer'],
+          caseNumber: 'BNK-2026-9910',
+          declaration: true,
+          signature: 'Jordan Taylor',
+          signDate: new Date().toISOString().split('T')[0]
+        });
+        saveDraft();
+        summaryContainer.classList.add('hidden');
+        formContainer.classList.remove('hidden');
+        goToStep(1);
+        showToast('Sample case filled!');
+      });
+
+      document.getElementById('btn-clear-form').addEventListener('click', () => {
+        form.reset();
+        document.getElementById('otherBankWrapper').classList.add('hidden');
+        setDefaultDates();
+        document.querySelectorAll('.error-msg').forEach((el) => el.classList.add('hidden'));
+        document.querySelectorAll('.border-red-500').forEach((el) => el.classList.remove('border-red-500'));
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch (e) {}
+        draftStatus.classList.add('hidden');
+        summaryContainer.classList.add('hidden');
+        formContainer.classList.remove('hidden');
+        goToStep(1);
+        showToast('Form cleared.');
+      });
+
+      // Init
+      setDefaultDates();
+      loadDraft();
+      goToStep(1);
+    })();
+  </script>
+</body>
+</html>
