@@ -68,27 +68,23 @@
       <!-- Progress Bar & Step Tabs -->
       <div class="mb-6 bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
         <div class="flex items-center justify-between text-xs font-medium text-slate-500 mb-2">
-          <span id="step-label">Step 1 of 4: Claimant Information</span>
+          <span id="step-label">Step 1 of 3: Claimant Information</span>
           <span id="draft-status" class="text-emerald-600 hidden">Draft saved</span>
         </div>
         <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden mb-4">
-          <div id="progress-bar" class="bg-blue-600 h-full rounded-full transition-all duration-300" style="width: 25%;"></div>
+          <div id="progress-bar" class="bg-blue-600 h-full rounded-full transition-all duration-300" style="width: 33.33%;"></div>
         </div>
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        <div class="grid grid-cols-3 gap-2">
           <button type="button" data-step-nav="1" class="step-tab flex items-center justify-center gap-1.5 rounded-lg py-2 px-2 text-xs sm:text-sm font-medium transition-colors bg-blue-50 text-blue-700 border border-blue-200">
             <span class="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-600 text-white text-xs">1</span>
             <span class="truncate">Your Info</span>
           </button>
           <button type="button" data-step-nav="2" class="step-tab flex items-center justify-center gap-1.5 rounded-lg py-2 px-2 text-xs sm:text-sm font-medium transition-colors bg-slate-50 text-slate-600 border border-slate-200 hover:bg-slate-100">
             <span class="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-slate-300 text-slate-700 text-xs">2</span>
-            <span class="truncate">Account Details</span>
+            <span class="truncate">Transaction</span>
           </button>
           <button type="button" data-step-nav="3" class="step-tab flex items-center justify-center gap-1.5 rounded-lg py-2 px-2 text-xs sm:text-sm font-medium transition-colors bg-slate-50 text-slate-600 border border-slate-200 hover:bg-slate-100">
             <span class="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-slate-300 text-slate-700 text-xs">3</span>
-            <span class="truncate">Transaction</span>
-          </button>
-          <button type="button" data-step-nav="4" class="step-tab flex items-center justify-center gap-1.5 rounded-lg py-2 px-2 text-xs sm:text-sm font-medium transition-colors bg-slate-50 text-slate-600 border border-slate-200 hover:bg-slate-100">
-            <span class="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-slate-300 text-slate-700 text-xs">4</span>
             <span class="truncate">Evidence &amp; Sign</span>
           </button>
         </div>
@@ -196,113 +192,11 @@
           </div>
         </section>
 
-        <!-- STEP 2: Account Details -->
+        <!-- STEP 2: Scam & Transaction Details -->
         <section id="step-2" class="hidden p-5 sm:p-7 space-y-5">
           <div class="border-b border-slate-100 pb-3">
-            <h2 class="text-base sm:text-lg font-semibold text-slate-900">2. Account Details</h2>
-            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Enter the bank or payment account details for refund processing and verification.</p>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label for="accountHolderName" class="block text-sm font-medium text-slate-700 mb-1">Account Holder Name <span class="text-red-500">*</span></label>
-              <input id="accountHolderName" name="accountHolderName" type="text" required placeholder="Name as shown on bank account"
-                class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition" />
-              <p class="error-msg hidden text-xs text-red-600 mt-1" data-error-for="accountHolderName"></p>
-            </div>
-
-            <div>
-              <label for="bankName" class="block text-sm font-medium text-slate-700 mb-1">Bank / Financial Institution Name <span class="text-red-500">*</span></label>
-              <select id="bankName" name="bankName" required
-                class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition">
-                <option value="">Select your USA bank...</option>
-                <option value="Ally Bank">Ally Bank</option>
-                <option value="American Express National Bank">American Express National Bank</option>
-                <option value="Bank of America">Bank of America</option>
-                <option value="BMO Bank">BMO Bank</option>
-                <option value="Capital One">Capital One</option>
-                <option value="Charles Schwab Bank">Charles Schwab Bank</option>
-                <option value="Chime (The Bancorp / Stride Bank)">Chime (The Bancorp / Stride Bank)</option>
-                <option value="Citibank">Citibank</option>
-                <option value="Citizens Bank">Citizens Bank</option>
-                <option value="Discover Bank">Discover Bank</option>
-                <option value="Fidelity Cash Management">Fidelity Cash Management</option>
-                <option value="Fifth Third Bank">Fifth Third Bank</option>
-                <option value="First Citizens Bank">First Citizens Bank</option>
-                <option value="Goldman Sachs (Marcus)">Goldman Sachs (Marcus)</option>
-                <option value="HSBC Bank USA">HSBC Bank USA</option>
-                <option value="Huntington National Bank">Huntington National Bank</option>
-                <option value="JPMorgan Chase Bank">JPMorgan Chase Bank</option>
-                <option value="KeyBank">KeyBank</option>
-                <option value="M&amp;T Bank">M&amp;T Bank</option>
-                <option value="Navy Federal Credit Union">Navy Federal Credit Union</option>
-                <option value="PNC Bank">PNC Bank</option>
-                <option value="Regions Bank">Regions Bank</option>
-                <option value="Santander Bank">Santander Bank</option>
-                <option value="SoFi Bank">SoFi Bank</option>
-                <option value="Synchrony Bank">Synchrony Bank</option>
-                <option value="TD Bank">TD Bank</option>
-                <option value="Truist Bank">Truist Bank</option>
-                <option value="U.S. Bank">U.S. Bank</option>
-                <option value="USAA Federal Savings Bank">USAA Federal Savings Bank</option>
-                <option value="Webster Bank">Webster Bank</option>
-                <option value="Wells Fargo">Wells Fargo</option>
-                <option value="Other">Other (Enter bank name manually)</option>
-              </select>
-              <div id="otherBankWrapper" class="hidden mt-2">
-                <input id="otherBankName" name="otherBankName" type="text" placeholder="Enter your bank or credit union name"
-                  class="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition" />
-              </div>
-              <p class="error-msg hidden text-xs text-red-600 mt-1" data-error-for="bankName"></p>
-            </div>
-
-            <div>
-              <label for="accountType" class="block text-sm font-medium text-slate-700 mb-1">Account Type <span class="text-red-500">*</span></label>
-              <select id="accountType" name="accountType" required
-                class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition">
-                <option value="">Select account type...</option>
-                <option value="Checking Account">Checking Account</option>
-                <option value="Savings Account">Savings Account</option>
-                <option value="Business Account">Business Account</option>
-                <option value="Credit Card Account">Credit Card Account</option>
-                <option value="Digital Wallet / PayPal">Digital Wallet / PayPal</option>
-                <option value="Other">Other</option>
-              </select>
-              <p class="error-msg hidden text-xs text-red-600 mt-1" data-error-for="accountType"></p>
-            </div>
-
-            <div>
-              <label for="accountNumber" class="block text-sm font-medium text-slate-700 mb-1">Account Number <span class="text-red-500">*</span></label>
-              <input id="accountNumber" name="accountNumber" type="text" required placeholder="Enter bank or account number"
-                class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm font-mono focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition" />
-              <p class="error-msg hidden text-xs text-red-600 mt-1" data-error-for="accountNumber"></p>
-            </div>
-
-            <div>
-              <label for="routingCode" class="block text-sm font-medium text-slate-700 mb-1">Routing / IFSC / SWIFT / Sort Code</label>
-              <input id="routingCode" name="routingCode" type="text" placeholder="e.g., 021000021 or HDFC0001234"
-                class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm font-mono focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition" />
-            </div>
-
-            <div>
-              <label for="cardLast4" class="block text-sm font-medium text-slate-700 mb-1">Card Last 4 Digits (if applicable)</label>
-              <input id="cardLast4" name="cardLast4" type="text" maxlength="4" placeholder="e.g., 4242"
-                class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm font-mono focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition" />
-            </div>
-          </div>
-
-          <div>
-            <label for="branchAddress" class="block text-sm font-medium text-slate-700 mb-1">Bank Branch / Account Notes (optional)</label>
-            <input id="branchAddress" name="branchAddress" type="text" placeholder="e.g., Downtown Branch or PayPal email"
-              class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition" />
-          </div>
-        </section>
-
-        <!-- STEP 3: Scam & Transaction Details -->
-        <section id="step-3" class="hidden p-5 sm:p-7 space-y-5">
-          <div class="border-b border-slate-100 pb-3">
-            <h2 class="text-base sm:text-lg font-semibold text-slate-900">3. Scam &amp; Transaction Details</h2>
-            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Enter the exact details of the fraudulent charge, transfer, or merchant.</p>
+            <h2 class="text-base sm:text-lg font-semibold text-slate-900">2. Scam &amp; Transaction Details</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Enter the exact details of the fraudulent incident, merchant, or transaction.</p>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -359,13 +253,12 @@
               <select id="paymentMethod" name="paymentMethod" required
                 class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition">
                 <option value="">Select payment method...</option>
-                <option value="Credit Card">Credit Card</option>
-                <option value="Debit Card">Debit Card</option>
-                <option value="Bank / Wire Transfer">Bank / Wire Transfer</option>
-                <option value="Peer-to-Peer (Zelle / Venmo / CashApp)">Peer-to-Peer (Zelle / Venmo / CashApp)</option>
                 <option value="PayPal">PayPal</option>
+                <option value="Peer-to-Peer (Zelle / Venmo / CashApp)">Peer-to-Peer (Zelle / Venmo / CashApp)</option>
                 <option value="Cryptocurrency">Cryptocurrency</option>
                 <option value="Gift Card">Gift Card</option>
+                <option value="Cash / Money Order">Cash / Money Order</option>
+                <option value="Other">Other</option>
               </select>
               <p class="error-msg hidden text-xs text-red-600 mt-1" data-error-for="paymentMethod"></p>
             </div>
@@ -376,18 +269,12 @@
                 class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition" />
             </div>
           </div>
-
-          <div>
-            <label for="institutionName" class="block text-sm font-medium text-slate-700 mb-1">Bank, Card Issuer, or Payment Platform</label>
-            <input id="institutionName" name="institutionName" type="text" placeholder="e.g., Chase Bank, Visa, PayPal"
-              class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition" />
-          </div>
         </section>
 
-        <!-- STEP 4: Incident Description, Evidence & Declaration -->
-        <section id="step-4" class="hidden p-5 sm:p-7 space-y-5">
+        <!-- STEP 3: Incident Description, Evidence & Declaration -->
+        <section id="step-3" class="hidden p-5 sm:p-7 space-y-5">
           <div class="border-b border-slate-100 pb-3">
-            <h2 class="text-base sm:text-lg font-semibold text-slate-900">4. Incident Summary, Evidence &amp; Declaration</h2>
+            <h2 class="text-base sm:text-lg font-semibold text-slate-900">3. Incident Summary, Evidence &amp; Declaration</h2>
             <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Describe what occurred and confirm what supporting records you have.</p>
           </div>
 
@@ -403,10 +290,6 @@
             <div class="bg-slate-50 rounded-lg border border-slate-200 p-4">
               <p class="text-sm font-medium text-slate-800 mb-2.5">Supporting Evidence Available</p>
               <div class="space-y-2 text-sm text-slate-700">
-                <label class="flex items-center gap-2.5 cursor-pointer">
-                  <input type="checkbox" name="evidence" value="Bank / Card Statement" class="h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500" />
-                  <span>Bank or card statement</span>
-                </label>
                 <label class="flex items-center gap-2.5 cursor-pointer">
                   <input type="checkbox" name="evidence" value="Receipts / Order Confirmation" class="h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500" />
                   <span>Receipts / order confirmation</span>
@@ -426,10 +309,6 @@
               <p class="text-sm font-medium text-slate-800">Prior Reports Filed</p>
               <div class="space-y-2 text-sm text-slate-700">
                 <label class="flex items-center gap-2.5 cursor-pointer">
-                  <input type="checkbox" name="reportedTo" value="Bank / Card Issuer" class="h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500" />
-                  <span>Reported to bank / card issuer</span>
-                </label>
-                <label class="flex items-center gap-2.5 cursor-pointer">
                   <input type="checkbox" name="reportedTo" value="Local Police" class="h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500" />
                   <span>Reported to local police</span>
                 </label>
@@ -437,9 +316,13 @@
                   <input type="checkbox" name="reportedTo" value="FTC / IC3 / Consumer Agency" class="h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500" />
                   <span>Reported to FTC / IC3 / national agency</span>
                 </label>
+                <label class="flex items-center gap-2.5 cursor-pointer">
+                  <input type="checkbox" name="reportedTo" value="Payment Platform" class="h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500" />
+                  <span>Reported to payment platform</span>
+                </label>
               </div>
               <div>
-                <label for="caseNumber" class="block text-xs font-medium text-slate-600 mb-1">Existing Police / Bank Case # (optional)</label>
+                <label for="caseNumber" class="block text-xs font-medium text-slate-600 mb-1">Existing Police / Agency Case # (optional)</label>
                 <input id="caseNumber" name="caseNumber" type="text" placeholder="e.g., CASE-2026-4412"
                   class="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition" />
               </div>
@@ -492,8 +375,11 @@
         <div class="flex items-center gap-3">
           <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-white font-bold">✓</span>
           <div>
-            <p class="text-sm font-semibold text-emerald-900">Refund Claim Generated</p>
-            <p class="text-xs text-emerald-700">Save, print, or copy this record to submit to your bank, card issuer, or fraud reporting agency.</p>
+            <div class="flex items-center gap-2 flex-wrap">
+              <p class="text-sm font-semibold text-emerald-900">Refund Claim Generated</p>
+              <span id="sum-sync-status" class="inline-flex items-center rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-medium text-slate-700">Saving...</span>
+            </div>
+            <p class="text-xs text-emerald-700">Save, print, or copy this record for your fraud report and reimbursement request.</p>
           </div>
         </div>
         <button id="btn-edit-claim" type="button" class="self-start sm:self-auto rounded-lg border border-emerald-300 bg-white px-3.5 py-1.5 text-xs font-semibold text-emerald-800 hover:bg-emerald-100 transition-colors">
@@ -532,20 +418,7 @@
             <p><span class="text-slate-500">Date:</span> <span id="sum-date" class="font-medium text-slate-900"></span></p>
             <p><span class="text-slate-500">Amount Requested:</span> <span id="sum-amount" class="font-bold text-red-700"></span></p>
             <p><span class="text-slate-500">Payment Method:</span> <span id="sum-paymentMethod" class="font-medium text-slate-900"></span></p>
-            <p><span class="text-slate-500">Institution:</span> <span id="sum-institution" class="font-medium text-slate-900"></span></p>
             <p><span class="text-slate-500">Transaction ID:</span> <span id="sum-txnId" class="font-mono text-slate-900"></span></p>
-          </div>
-        </div>
-
-        <div class="border-t border-slate-100 pt-4 text-sm">
-          <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Refund / Account Details</h3>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5 bg-slate-50 rounded-lg p-3.5 border border-slate-200">
-            <p><span class="text-slate-500">Account Holder:</span> <span id="sum-accountHolderName" class="font-medium text-slate-900"></span></p>
-            <p><span class="text-slate-500">Bank / Institution:</span> <span id="sum-bankName" class="font-medium text-slate-900"></span></p>
-            <p><span class="text-slate-500">Account Type:</span> <span id="sum-accountType" class="font-medium text-slate-900"></span></p>
-            <p><span class="text-slate-500">Account Number:</span> <span id="sum-accountNumber" class="font-mono font-medium text-slate-900"></span></p>
-            <p><span class="text-slate-500">Routing / IFSC / SWIFT:</span> <span id="sum-routingCode" class="font-mono text-slate-900"></span></p>
-            <p><span class="text-slate-500">Card Last 4:</span> <span id="sum-cardLast4" class="font-mono text-slate-900"></span></p>
           </div>
         </div>
 
@@ -573,7 +446,7 @@
 
       <!-- Tailored Next Steps -->
       <div class="no-print bg-blue-50 border border-blue-200 rounded-xl p-5 space-y-2">
-        <h3 class="text-sm font-semibold text-blue-950">Recommended Next Steps for Your Payment Method</h3>
+        <h3 class="text-sm font-semibold text-blue-950">Recommended Next Steps</h3>
         <p id="next-steps-text" class="text-sm text-blue-900 leading-relaxed"></p>
       </div>
 
@@ -594,7 +467,8 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = 'reportfraud_refund_claim_draft_v1';
+      const STORAGE_KEY = 'reportfraud_refund_claim_draft_v2';
+      const DEFAULT_BACKEND_URL = 'https://script.google.com/macros/s/AKfycbzmfsX3oDYwadwylsMXfbb5Gz8cAEm0xDVOVSn3pfxpNT4htBrrCUqlVBoxA5HoRaiW/exec';
       let currentStep = 1;
       let latestClaim = null;
 
@@ -609,10 +483,9 @@
       const btnSubmit = document.getElementById('btn-submit');
 
       const stepTitles = {
-        1: 'Step 1 of 4: Claimant Information',
-        2: 'Step 2 of 4: Account Details',
-        3: 'Step 3 of 4: Scam & Transaction Details',
-        4: 'Step 4 of 4: Evidence & Declaration'
+        1: 'Step 1 of 3: Claimant Information',
+        2: 'Step 2 of 3: Scam & Transaction Details',
+        3: 'Step 3 of 3: Evidence & Declaration'
       };
 
       function showToast(message, isError = false) {
@@ -633,6 +506,27 @@
         }, 3000);
       }
 
+      async function submitToBackend(claim) {
+        const statusEl = document.getElementById('sum-sync-status');
+        statusEl.textContent = 'Saving to backend...';
+        statusEl.className = 'inline-flex items-center rounded-full bg-blue-100 px-2.5 py-0.5 text-[11px] font-medium text-blue-800';
+        try {
+          const res = await fetch(DEFAULT_BACKEND_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(claim)
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          statusEl.textContent = 'Saved to Backend';
+          statusEl.className = 'inline-flex items-center rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-800';
+          showToast('Claim saved to backend!');
+        } catch (err) {
+          statusEl.textContent = 'Saved Locally (Offline Fallback)';
+          statusEl.className = 'inline-flex items-center rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-medium text-amber-800';
+          showToast('Could not reach backend; claim ready to print/download.', true);
+        }
+      }
+
       function setDefaultDates() {
         const signDate = document.getElementById('signDate');
         if (!signDate.value) {
@@ -642,11 +536,11 @@
 
       function goToStep(step) {
         currentStep = step;
-        [1, 2, 3, 4].forEach((s) => {
+        [1, 2, 3].forEach((s) => {
           document.getElementById(`step-${s}`).classList.toggle('hidden', s !== step);
         });
 
-        progressBar.style.width = `${(step / 4) * 100}%`;
+        progressBar.style.width = `${(step / 3) * 100}%`;
         stepLabel.textContent = stepTitles[step];
 
         document.querySelectorAll('.step-tab').forEach((tab) => {
@@ -665,8 +559,8 @@
         });
 
         btnPrev.classList.toggle('hidden', step === 1);
-        btnNext.classList.toggle('hidden', step === 4);
-        btnSubmit.classList.toggle('hidden', step !== 4);
+        btnNext.classList.toggle('hidden', step === 3);
+        btnSubmit.classList.toggle('hidden', step !== 3);
       }
 
       function setFieldError(name, message) {
@@ -709,27 +603,6 @@
         }
 
         if (step === 2) {
-          const accountHolderName = document.getElementById('accountHolderName').value.trim();
-          const bankSelect = document.getElementById('bankName').value;
-          const otherBankName = document.getElementById('otherBankName').value.trim();
-          const accountType = document.getElementById('accountType').value;
-          const accountNumber = document.getElementById('accountNumber').value.trim();
-
-          if (!accountHolderName) { setFieldError('accountHolderName', 'Enter the account holder name.'); valid = false; }
-          else setFieldError('accountHolderName', '');
-
-          if (!bankSelect) { setFieldError('bankName', 'Select your bank or financial institution.'); valid = false; }
-          else if (bankSelect === 'Other' && !otherBankName) { setFieldError('bankName', 'Please enter your bank name.'); valid = false; }
-          else setFieldError('bankName', '');
-
-          if (!accountType) { setFieldError('accountType', 'Select an account type.'); valid = false; }
-          else setFieldError('accountType', '');
-
-          if (!accountNumber || accountNumber.length < 4) { setFieldError('accountNumber', 'Enter a valid account number.'); valid = false; }
-          else setFieldError('accountNumber', '');
-        }
-
-        if (step === 3) {
           const scamType = document.getElementById('scamType').value;
           const merchantName = document.getElementById('merchantName').value.trim();
           const transactionDate = document.getElementById('transactionDate').value;
@@ -752,7 +625,7 @@
           else setFieldError('paymentMethod', '');
         }
 
-        if (step === 4) {
+        if (step === 3) {
           const description = document.getElementById('description').value.trim();
           const declaration = document.getElementById('declaration').checked;
           const signature = document.getElementById('signature').value.trim();
@@ -810,17 +683,6 @@
           zip,
           location: addressParts.join(', '),
           contactPreference: document.getElementById('contactPreference').value,
-          accountHolderName: document.getElementById('accountHolderName').value.trim(),
-          bankSelect: document.getElementById('bankName').value,
-          otherBankName: document.getElementById('otherBankName').value.trim(),
-          bankName: document.getElementById('bankName').value === 'Other'
-            ? document.getElementById('otherBankName').value.trim()
-            : document.getElementById('bankName').value,
-          accountType: document.getElementById('accountType').value,
-          accountNumber: document.getElementById('accountNumber').value.trim(),
-          routingCode: document.getElementById('routingCode').value.trim(),
-          cardLast4: document.getElementById('cardLast4').value.trim(),
-          branchAddress: document.getElementById('branchAddress').value.trim(),
           scamType: document.getElementById('scamType').value,
           merchantName: document.getElementById('merchantName').value.trim(),
           transactionDate: document.getElementById('transactionDate').value,
@@ -828,7 +690,6 @@
           amount: document.getElementById('amount').value,
           paymentMethod: document.getElementById('paymentMethod').value,
           transactionId: document.getElementById('transactionId').value.trim(),
-          institutionName: document.getElementById('institutionName').value.trim(),
           description: document.getElementById('description').value.trim(),
           evidence,
           reportedTo,
@@ -865,10 +726,8 @@
         const fields = [
           'firstName', 'middleName', 'lastName', 'email', 'phone', 'telephone',
           'street1', 'street2', 'city', 'state', 'zip', 'contactPreference',
-          'accountHolderName', 'otherBankName', 'accountType', 'accountNumber',
-          'routingCode', 'cardLast4', 'branchAddress',
           'scamType', 'merchantName', 'transactionDate', 'currency', 'amount',
-          'paymentMethod', 'transactionId', 'institutionName', 'description',
+          'paymentMethod', 'transactionId', 'description',
           'caseNumber', 'signature', 'signDate'
         ];
         fields.forEach((f) => {
@@ -876,16 +735,6 @@
             document.getElementById(f).value = data[f];
           }
         });
-        const bankEl = document.getElementById('bankName');
-        const otherWrap = document.getElementById('otherBankWrapper');
-        if (data.bankSelect !== undefined) {
-          bankEl.value = data.bankSelect;
-        } else if (data.bankName !== undefined) {
-          const hasOption = Array.from(bankEl.options).some((opt) => opt.value === data.bankName);
-          bankEl.value = hasOption ? data.bankName : 'Other';
-          if (!hasOption) document.getElementById('otherBankName').value = data.bankName;
-        }
-        otherWrap.classList.toggle('hidden', bankEl.value !== 'Other');
         document.getElementById('declaration').checked = Boolean(data.declaration);
         document.querySelectorAll('input[name="evidence"]').forEach((cb) => {
           cb.checked = Array.isArray(data.evidence) && data.evidence.includes(cb.value);
@@ -897,15 +746,12 @@
 
       function getNextStepsAdvice(method) {
         const map = {
-          'Credit Card': 'Contact your credit card issuer immediately and request a chargeback under unauthorized/fraudulent transaction or goods-not-received rules. Attach this claim summary and your supporting screenshots.',
-          'Debit Card': 'Call your bank’s fraud department right away to freeze or replace the card and file a debit card dispute. Prompt reporting helps preserve zero-liability protections.',
-          'Bank / Wire Transfer': 'Contact your bank’s wire/fraud recall team immediately and ask for a SWIFT/wire recall or ACH fraud investigation. Also file a police report and an IC3/FTC report.',
-          'Peer-to-Peer (Zelle / Venmo / CashApp)': 'Report the transaction inside the app and contact your linked bank’s fraud team right away, noting whether the transfer was unauthorized or induced by impersonation.',
-          'PayPal': 'Open a dispute in the PayPal Resolution Center (within 180 days) and escalate to a claim if the seller does not respond. If funded by a card, you can also contact your card issuer.',
-          'Cryptocurrency': 'Record all wallet addresses and transaction hashes, report immediately to local law enforcement and IC3 (ic3.gov) or your national cybercrime portal, and notify the exchange if funds moved through a centralized platform.',
-          'Gift Card': 'Keep the physical card and purchase receipt, contact the gift card issuer’s fraud team immediately to freeze any remaining balance, and report the scam to your local authorities and consumer protection agency.'
+          'PayPal': 'Open a dispute in the PayPal Resolution Center (within 180 days) and escalate to a claim if the seller does not respond. Attach this claim summary and your supporting screenshots.',
+          'Peer-to-Peer (Zelle / Venmo / CashApp)': 'Report the transaction inside the payment app immediately and file a fraud report with the FTC (reportfraud.ftc.gov) and local law enforcement.',
+          'Cryptocurrency': 'Record all wallet addresses and transaction hashes, report immediately to local law enforcement and IC3 (ic3.gov) or your national cybercrime portal, and notify the platform if funds moved through an exchange.',
+          'Gift Card': 'Keep the physical card and purchase receipt, contact the gift card issuer’s fraud team immediately to freeze any remaining balance, and report the scam to local authorities and the FTC.'
         };
-        return map[method] || 'Submit this claim summary to your payment provider, bank fraud team, and local consumer protection or cybercrime agency along with your supporting evidence.';
+        return map[method] || 'Submit this claim summary to your payment platform, local law enforcement, and national consumer protection agency (such as reportfraud.ftc.gov or ic3.gov) along with your supporting evidence.';
       }
 
       function renderSummary(data) {
@@ -921,18 +767,11 @@
         document.getElementById('sum-telephone').textContent = data.telephone || 'Not provided';
         document.getElementById('sum-location').textContent = data.location || 'Not provided';
         document.getElementById('sum-contact').textContent = data.contactPreference;
-        document.getElementById('sum-accountHolderName').textContent = data.accountHolderName;
-        document.getElementById('sum-bankName').textContent = data.bankName;
-        document.getElementById('sum-accountType').textContent = data.accountType;
-        document.getElementById('sum-accountNumber').textContent = data.accountNumber;
-        document.getElementById('sum-routingCode').textContent = data.routingCode || 'Not provided';
-        document.getElementById('sum-cardLast4').textContent = data.cardLast4 || 'N/A';
         document.getElementById('sum-scamType').textContent = data.scamType;
         document.getElementById('sum-merchant').textContent = data.merchantName;
         document.getElementById('sum-date').textContent = data.transactionDate;
         document.getElementById('sum-amount').textContent = `${data.currency} ${Number(data.amount).toFixed(2)}`;
         document.getElementById('sum-paymentMethod').textContent = data.paymentMethod;
-        document.getElementById('sum-institution').textContent = data.institutionName || 'Not provided';
         document.getElementById('sum-txnId').textContent = data.transactionId || 'Not provided';
         document.getElementById('sum-description').textContent = data.description;
         document.getElementById('sum-evidence').textContent = data.evidence.length ? data.evidence.join(', ') : 'None selected';
@@ -945,6 +784,7 @@
         formContainer.classList.add('hidden');
         summaryContainer.classList.remove('hidden');
         window.scrollTo({ top: 0, behavior: 'smooth' });
+        submitToBackend(latestClaim);
       }
 
       // Event Listeners
@@ -957,18 +797,12 @@
         });
       });
 
-      document.getElementById('bankName').addEventListener('change', (e) => {
-        const isOther = e.target.value === 'Other';
-        document.getElementById('otherBankWrapper').classList.toggle('hidden', !isOther);
-        if (isOther) document.getElementById('otherBankName').focus();
-      });
-
       btnPrev.addEventListener('click', () => {
         if (currentStep > 1) goToStep(currentStep - 1);
       });
 
       btnNext.addEventListener('click', () => {
-        if (validateStep(currentStep) && currentStep < 4) {
+        if (validateStep(currentStep) && currentStep < 3) {
           goToStep(currentStep + 1);
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }
@@ -979,7 +813,7 @@
 
       form.addEventListener('submit', (e) => {
         e.preventDefault();
-        if (!validateStep(1) || !validateStep(2) || !validateStep(3) || !validateStep(4)) return;
+        if (!validateStep(1) || !validateStep(2) || !validateStep(3)) return;
         const data = collectFormData();
         renderSummary(data);
         showToast('Refund claim generated!');
@@ -1001,11 +835,10 @@
           `Generated: ${latestClaim.generatedAt}`,
           `Claimant: ${latestClaim.fullName} | ${latestClaim.email} | Phone: ${latestClaim.phone}${latestClaim.telephone ? ' | Tel: ' + latestClaim.telephone : ''}`,
           `Address: ${latestClaim.location || 'Not provided'}`,
-          `Account: ${latestClaim.accountHolderName} | ${latestClaim.bankName} (${latestClaim.accountType}) | Acct #: ${latestClaim.accountNumber}${latestClaim.routingCode ? ' | Routing/IFSC: ' + latestClaim.routingCode : ''}`,
           `Category: ${latestClaim.scamType}`,
           `Merchant/Entity: ${latestClaim.merchantName}`,
           `Date: ${latestClaim.transactionDate} | Amount: ${latestClaim.currency} ${Number(latestClaim.amount).toFixed(2)}`,
-          `Payment Method: ${latestClaim.paymentMethod} (${latestClaim.institutionName || 'N/A'})`,
+          `Payment Method: ${latestClaim.paymentMethod}`,
           `Transaction ID: ${latestClaim.transactionId || 'N/A'}`,
           `Incident: ${latestClaim.description}`,
           `Evidence: ${latestClaim.evidence.join(', ') || 'None'}`,
@@ -1066,27 +899,17 @@
           state: 'GA',
           zip: '30303',
           contactPreference: 'Email',
-          accountHolderName: 'Jordan Lee Taylor',
-          bankSelect: 'JPMorgan Chase Bank',
-          otherBankName: '',
-          bankName: 'JPMorgan Chase Bank',
-          accountType: 'Checking Account',
-          accountNumber: '****6789',
-          routingCode: '021000021',
-          cardLast4: '4242',
-          branchAddress: 'Atlanta Midtown Branch',
           scamType: 'Online Shopping / Non-Delivery',
           merchantName: 'DirectDealsOutlet-Shop.com',
           transactionDate: new Date().toISOString().split('T')[0],
           currency: 'USD',
           amount: '249.99',
-          paymentMethod: 'Credit Card',
+          paymentMethod: 'PayPal',
           transactionId: 'TXN-88412093',
-          institutionName: 'Chase Visa',
           description: 'Purchased electronics from the website listed above. Received a fake tracking number that never updated, and the merchant stopped responding to emails. Site now shows an error page.',
-          evidence: ['Bank / Card Statement', 'Receipts / Order Confirmation', 'Screenshots / Chat Logs'],
-          reportedTo: ['Bank / Card Issuer'],
-          caseNumber: 'BNK-2026-9910',
+          evidence: ['Receipts / Order Confirmation', 'Screenshots / Chat Logs'],
+          reportedTo: ['Payment Platform'],
+          caseNumber: 'PP-2026-9910',
           declaration: true,
           signature: 'Jordan Taylor',
           signDate: new Date().toISOString().split('T')[0]
@@ -1100,7 +923,6 @@
 
       document.getElementById('btn-clear-form').addEventListener('click', () => {
         form.reset();
-        document.getElementById('otherBankWrapper').classList.add('hidden');
         setDefaultDates();
         document.querySelectorAll('.error-msg').forEach((el) => el.classList.add('hidden'));
         document.querySelectorAll('.border-red-500').forEach((el) => el.classList.remove('border-red-500'));
