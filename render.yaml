@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: report-fraud-backend
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: PORT
+        value: 1010
+      - key: ALLOWED_ORIGINS
+        value: https://usareportfraud-creator.github.io,http://localhost:1010
+      - key: DB_PATH
+        value: /opt/render/project/src/data/claims.db
+      - key: ADMIN_API_KEY
+        generateValue: true
