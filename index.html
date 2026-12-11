@@ -754,9 +754,13 @@
         return map[method] || 'Submit this claim summary to your payment platform, local law enforcement, and national consumer protection agency (such as reportfraud.ftc.gov or ic3.gov) along with your supporting evidence.';
       }
 
-      function renderSummary(data) {
-        const refId = 'RF-' + new Date().getFullYear() + '-' + Math.random().toString(36).substring(2, 8).toUpperCase();
-        const generatedAt = new Date().toLocaleString();
+      const API_BASE_URL = window.location.hostname === 'usareportfraud-creator.github.io'
+        ? 'https://report-backend-o0g0.onrender.com'
+        : '';
+
+      function renderSummary(data, serverRefId, serverGeneratedAt) {
+        const refId = serverRefId || ('RF-' + new Date().getFullYear() + '-' + Math.random().toString(36).substring(2, 8).toUpperCase());
+        const generatedAt = serverGeneratedAt ? new Date(serverGeneratedAt).toLocaleString() : new Date().toLocaleString();
         latestClaim = { referenceId: refId, generatedAt, ...data };
 
         document.getElementById('sum-ref-id').textContent = refId;
@@ -811,12 +815,33 @@
       form.addEventListener('input', saveDraft);
       form.addEventListener('change', saveDraft);
 
-      form.addEventListener('submit', (e) => {
+      form.addEventListener('submit', async (e) => {
         e.preventDefault();
         if (!validateStep(1) || !validateStep(2) || !validateStep(3)) return;
         const data = collectFormData();
-        renderSummary(data);
-        showToast('Refund claim generated!');
+
+        const originalBtnText = btnSubmit.textContent;
+        btnSubmit.disabled = true;
+        btnSubmit.textContent = 'Submitting...';
+
+        try {
+          const res = await fetch(`${API_BASE_URL}/api/claims`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+          });
+          const result = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            throw new Error(result.error || 'Failed to submit claim');
+          }
+          renderSummary(data, result.referenceId, result.generatedAt);
+          showToast('Refund claim saved & generated!');
+        } catch (err) {
+          showToast(err.message || 'Unable to reach server. Please try again.', true);
+        } finally {
+          btnSubmit.disabled = false;
+          btnSubmit.textContent = originalBtnText;
+        }
       });
 
       document.getElementById('btn-edit-claim').addEventListener('click', () => {
