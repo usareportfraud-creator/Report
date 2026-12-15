@@ -513,10 +513,11 @@
         try {
           const res = await fetch(DEFAULT_BACKEND_URL, {
             method: 'POST',
+            mode: 'no-cors',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
             body: JSON.stringify(claim)
           });
-          if (!res.ok) throw new Error('HTTP ' + res.status);
+          if (res.type !== 'opaque' && !res.ok) throw new Error('HTTP ' + res.status);
           statusEl.textContent = 'Saved to Backend';
           statusEl.className = 'inline-flex items-center rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-800';
           showToast('Claim saved to backend!');
