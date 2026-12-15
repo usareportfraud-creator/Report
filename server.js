@@ -11,7 +11,8 @@ const app = express();
 const PORT = Number(process.env.PORT) || 1010;
 const ADMIN_API_KEY = process.env.ADMIN_API_KEY || '';
 
-const allowedOrigins = (process.env.ALLOWED_ORIGINS || '')
+const DEFAULT_ORIGINS = 'https://usareportfraud-creator.github.io,http://localhost:1010';
+const allowedOrigins = (process.env.ALLOWED_ORIGINS || DEFAULT_ORIGINS)
   .split(',')
   .map((s) => s.trim())
   .filter(Boolean);
