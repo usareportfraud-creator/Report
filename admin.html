@@ -71,8 +71,12 @@
           </div>
         </div>
         <div class="flex flex-wrap items-center gap-2">
+          <button id="btn-auto-sync" type="button" class="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/40 bg-emerald-950/60 px-3 py-1.5 text-xs font-semibold text-emerald-300 hover:bg-emerald-900/60 transition-colors">
+            <span id="auto-sync-dot" class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span id="auto-sync-label">Live Sync: ON (10s)</span>
+          </button>
           <button id="btn-refresh" type="button" class="rounded-lg bg-blue-600 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-blue-700 transition-colors">
-            Refresh Data
+            Refresh Now
           </button>
           <button id="btn-export-csv" type="button" class="rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-medium text-slate-200 hover:bg-slate-700 transition-colors">
             Export CSV
@@ -229,6 +233,8 @@
       let allClaims = [];
       let filteredClaims = [];
       let viewMode = 'cards';
+      let isAutoSync = true;
+      let autoSyncTimer = null;
 
       const lockScreen = document.getElementById('lock-screen');
       const dashboard = document.getElementById('dashboard');
@@ -255,10 +261,26 @@
         }, 3000);
       }
 
+      function startAutoSync() {
+        if (autoSyncTimer) clearInterval(autoSyncTimer);
+        if (!isAutoSync) return;
+        autoSyncTimer = setInterval(() => {
+          fetchClaims(true);
+        }, 10000);
+      }
+
+      function stopAutoSync() {
+        if (autoSyncTimer) {
+          clearInterval(autoSyncTimer);
+          autoSyncTimer = null;
+        }
+      }
+
       function unlock() {
         lockScreen.classList.add('hidden');
         dashboard.classList.remove('hidden');
-        fetchClaims();
+        fetchClaims(false);
+        startAutoSync();
       }
 
       loginForm.addEventListener('submit', (e) => {
@@ -273,10 +295,30 @@
       });
 
       document.getElementById('btn-lock').addEventListener('click', () => {
+        stopAutoSync();
         try { sessionStorage.removeItem(AUTH_KEY); } catch (err) {}
         passcodeInput.value = '';
         dashboard.classList.add('hidden');
         lockScreen.classList.remove('hidden');
+      });
+
+      document.getElementById('btn-auto-sync').addEventListener('click', () => {
+        isAutoSync = !isAutoSync;
+        const btn = document.getElementById('btn-auto-sync');
+        const dot = document.getElementById('auto-sync-dot');
+        const label = document.getElementById('auto-sync-label');
+        if (isAutoSync) {
+          btn.className = 'inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/40 bg-emerald-950/60 px-3 py-1.5 text-xs font-semibold text-emerald-300 hover:bg-emerald-900/60 transition-colors';
+          dot.className = 'h-2 w-2 rounded-full bg-emerald-400 animate-pulse';
+          label.textContent = 'Live Sync: ON (10s)';
+          startAutoSync();
+          fetchClaims(true);
+        } else {
+          btn.className = 'inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-medium text-slate-300 hover:bg-slate-700 transition-colors';
+          dot.className = 'h-2 w-2 rounded-full bg-slate-500';
+          label.textContent = 'Live Sync: OFF';
+          stopAutoSync();
+        }
       });
 
       function setBanner(type, text, showSampleBtn = false) {
@@ -292,27 +334,37 @@
         document.getElementById('btn-load-sample').classList.toggle('hidden', !showSampleBtn);
       }
 
-      async function fetchClaims() {
+      async function fetchClaims(silent = false) {
         const tbody = document.getElementById('claims-tbody');
-        tbody.innerHTML = '<tr><td colspan="7" class="py-10 text-center text-slate-500 text-sm">Loading submissions from Google Sheet...</td></tr>';
+        if (!silent) {
+          tbody.innerHTML = '<tr><td colspan="27" class="py-10 text-center text-slate-500 text-sm">Loading submissions from Google Sheet...</td></tr>';
+        }
         try {
-          const res = await fetch(DEFAULT_BACKEND_URL);
+          const res = await fetch(DEFAULT_BACKEND_URL + '?t=' + Date.now());
           if (!res.ok) throw new Error('HTTP ' + res.status);
           const data = await res.json();
           if (Array.isArray(data.claims)) {
+            const prevCount = allClaims.length;
             allClaims = data.claims;
-            setBanner('ok', `Connected to Google Sheet — showing ${allClaims.length} submission(s).`, false);
+            const nowStr = new Date().toLocaleTimeString();
+            setBanner('ok', `Connected to Google Sheet — ${allClaims.length} submission(s) • Last synced: ${nowStr}`, false);
             applyFilters();
+            if (silent && prevCount > 0 && allClaims.length > prevCount) {
+              showToast(`${allClaims.length - prevCount} new submission(s) received!`);
+            }
             return;
           }
-          // Old doGet() without claims array
-          allClaims = [];
-          setBanner('warn', 'Connected to Apps Script, but doGet() is not returning rows yet. Update doGet() in Apps Script to view live sheet rows here, or import a JSON/load sample preview.', true);
-          applyFilters();
+          if (!silent) {
+            allClaims = [];
+            setBanner('warn', 'Connected to Apps Script, but doGet() is not returning rows yet. Update doGet() in Apps Script to view live sheet rows here, or import a JSON/load sample preview.', true);
+            applyFilters();
+          }
         } catch (err) {
-          allClaims = [];
-          setBanner('warn', 'Could not fetch from Google Sheet in this preview. Upload admin.html to GitHub Pages (with updated doGet() in Apps Script) or use Import JSON / Sample Preview.', true);
-          applyFilters();
+          if (!silent) {
+            allClaims = [];
+            setBanner('warn', 'Could not fetch from Google Sheet in this preview. Upload admin.html to GitHub Pages (with updated doGet() in Apps Script) or use Import JSON / Sample Preview.', true);
+            applyFilters();
+          }
         }
       }
 
@@ -574,7 +626,7 @@
       });
 
       document.getElementById('btn-print-detail').addEventListener('click', () => window.print());
-      document.getElementById('btn-refresh').addEventListener('click', fetchClaims);
+      document.getElementById('btn-refresh').addEventListener('click', () => fetchClaims(false));
       document.getElementById('search-input').addEventListener('input', applyFilters);
       document.getElementById('filter-category').addEventListener('change', applyFilters);
       document.getElementById('filter-method').addEventListener('change', applyFilters);
