@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Refund Claims — Admin Panel</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen antialiased">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="no-print fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 rounded-lg bg-slate-900 px-4 py-3 text-sm font-medium text-white shadow-lg">
+    <span id="toast-icon" class="inline-flex h-5 w-5 items-center justify-center rounded-full bg-emerald-500 text-xs text-white">✓</span>
+    <span id="toast-message">Done</span>
+  </div>
+
+  <!-- Passcode Lock Screen -->
+  <div id="lock-screen" class="min-h-screen flex items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-5">
+      <div class="flex items-center gap-3">
+        <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-slate-900 text-white">
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-lg font-bold text-slate-900">Admin Panel</h1>
+          <p class="text-xs text-slate-500">Enter passcode to view submitted claims</p>
+        </div>
+      </div>
+
+      <form id="login-form" class="space-y-4">
+        <div>
+          <label for="passcode-input" class="block text-xs font-medium text-slate-700 mb-1">Admin Passcode</label>
+          <input id="passcode-input" type="password" required placeholder="Default: admin123"
+            class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none" />
+          <p id="login-error" class="hidden text-xs text-red-600 mt-1">Incorrect passcode. Default is <code class="bg-slate-100 px-1 rounded">admin123</code>.</p>
+        </div>
+        <button type="submit" class="w-full rounded-lg bg-slate-900 py-2.5 text-sm font-semibold text-white hover:bg-slate-800 transition-colors">
+          Unlock Dashboard
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Main Admin Dashboard -->
+  <div id="dashboard" class="hidden">
+    <header class="no-print bg-slate-900 text-white border-b border-slate-800">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-600 text-white">
+            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-base sm:text-lg font-bold tracking-tight">Refund Claims — Admin Panel</h1>
+            <p class="text-xs text-slate-300">Live submissions from your Google Sheet backend</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btn-refresh" type="button" class="rounded-lg bg-blue-600 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-blue-700 transition-colors">
+            Refresh Data
+          </button>
+          <button id="btn-export-csv" type="button" class="rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-medium text-slate-200 hover:bg-slate-700 transition-colors">
+            Export CSV
+          </button>
+          <label class="cursor-pointer rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-medium text-slate-200 hover:bg-slate-700 transition-colors">
+            Import JSON
+            <input id="input-import-json" type="file" accept=".json" multiple class="hidden" />
+          </label>
+          <button id="btn-lock" type="button" class="rounded-lg border border-slate-700 bg-transparent px-3 py-1.5 text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
+            Lock
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+      <!-- Connection Status Banner -->
+      <div id="sync-banner" class="no-print hidden rounded-xl border p-4 text-xs sm:text-sm flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <span id="sync-banner-text"></span>
+        <button id="btn-load-sample" type="button" class="self-start sm:self-auto shrink-0 rounded-lg border border-slate-300 bg-white px-3 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-50">
+          Load Sample Preview
+        </button>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+          <p class="text-xs font-medium text-slate-500">Total Claims</p>
+          <p id="kpi-total" class="text-2xl font-bold text-slate-900 mt-1">0</p>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+          <p class="text-xs font-medium text-slate-500">Total Amount Claimed</p>
+          <p id="kpi-amount" class="text-2xl font-bold text-red-700 mt-1">$0.00</p>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+          <p class="text-xs font-medium text-slate-500">Top Scam Category</p>
+          <p id="kpi-category" class="text-sm sm:text-base font-semibold text-slate-900 mt-2 truncate">—</p>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+          <p class="text-xs font-medium text-slate-500">Latest Submission</p>
+          <p id="kpi-latest" class="text-sm sm:text-base font-semibold text-slate-900 mt-2 truncate">—</p>
+        </div>
+      </div>
+
+      <!-- Search, Filter & View Toggle Bar -->
+      <div class="no-print bg-white rounded-xl border border-slate-200 p-4 shadow-sm space-y-3">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <input id="search-input" type="search" placeholder="Search name, email, ref ID, merchant..."
+          class="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none" />
+        <select id="filter-category" class="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none">
+          <option value="">All Scam Categories</option>
+          <option value="Online Shopping / Non-Delivery">Online Shopping / Non-Delivery</option>
+          <option value="Phishing / Unauthorized Charge">Phishing / Unauthorized Charge</option>
+          <option value="Investment / Crypto Scam">Investment / Crypto Scam</option>
+          <option value="Tech Support / Impersonation">Tech Support / Impersonation</option>
+          <option value="Job / Advance Fee Scam">Job / Advance Fee Scam</option>
+          <option value="Romance / Social Engineering">Romance / Social Engineering</option>
+          <option value="Other Fraud">Other Fraud</option>
+        </select>
+        <select id="filter-method" class="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none">
+          <option value="">All Payment Methods</option>
+          <option value="PayPal">PayPal</option>
+          <option value="Peer-to-Peer (Zelle / Venmo / CashApp)">Peer-to-Peer (Zelle / Venmo / CashApp)</option>
+          <option value="Cryptocurrency">Cryptocurrency</option>
+          <option value="Gift Card">Gift Card</option>
+          <option value="Cash / Money Order">Cash / Money Order</option>
+          <option value="Other">Other</option>
+        </select>
+        </div>
+        <div class="flex items-center justify-between pt-1 border-t border-slate-100">
+          <p class="text-xs text-slate-500">Display Mode (all fields included):</p>
+          <div class="inline-flex rounded-lg border border-slate-200 bg-slate-50 p-0.5">
+            <button id="btn-view-cards" type="button" class="rounded-md bg-white px-3 py-1 text-xs font-semibold text-slate-900 shadow-sm">Full Details Cards</button>
+            <button id="btn-view-table" type="button" class="rounded-md px-3 py-1 text-xs font-medium text-slate-600 hover:text-slate-900">All-Columns Table</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full Details Cards Container -->
+      <div id="claims-cards" class="space-y-4">
+        <div class="bg-white rounded-xl border border-slate-200 p-8 text-center text-slate-500 text-sm">Loading submissions...</div>
+      </div>
+
+      <!-- All-Columns Claims Table -->
+      <div id="claims-table-wrap" class="hidden bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs whitespace-nowrap">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 font-semibold uppercase tracking-wider text-slate-500">
+                <th class="py-3 px-3">Ref ID</th>
+                <th class="py-3 px-3">Submitted</th>
+                <th class="py-3 px-3">First Name</th>
+                <th class="py-3 px-3">Middle Name</th>
+                <th class="py-3 px-3">Last Name</th>
+                <th class="py-3 px-3">Email</th>
+                <th class="py-3 px-3">Phone</th>
+                <th class="py-3 px-3">Telephone</th>
+                <th class="py-3 px-3">Street 1</th>
+                <th class="py-3 px-3">Street 2</th>
+                <th class="py-3 px-3">City</th>
+                <th class="py-3 px-3">State</th>
+                <th class="py-3 px-3">Zip</th>
+                <th class="py-3 px-3">Contact Pref</th>
+                <th class="py-3 px-3">Scam Category</th>
+                <th class="py-3 px-3">Merchant / Entity</th>
+                <th class="py-3 px-3">Tx Date</th>
+                <th class="py-3 px-3">Amount</th>
+                <th class="py-3 px-3">Payment Method</th>
+                <th class="py-3 px-3">Transaction ID</th>
+                <th class="py-3 px-3">Description</th>
+                <th class="py-3 px-3">Evidence</th>
+                <th class="py-3 px-3">Prior Reports</th>
+                <th class="py-3 px-3">Case #</th>
+                <th class="py-3 px-3">Signature</th>
+                <th class="py-3 px-3">Sign Date</th>
+                <th class="py-3 px-3 text-right no-print">Action</th>
+              </tr>
+            </thead>
+            <tbody id="claims-tbody" class="divide-y divide-slate-100">
+              <tr>
+                <td colspan="27" class="py-10 text-center text-slate-500 text-sm">Loading submissions...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Claim Detail Modal -->
+  <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 p-4 overflow-y-auto">
+    <div class="w-full max-w-2xl bg-white rounded-2xl border border-slate-200 shadow-xl overflow-hidden my-8">
+      <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
+        <div>
+          <p class="text-xs text-slate-300">Claim Details</p>
+          <h2 id="modal-ref" class="text-base font-bold font-mono"></h2>
+        </div>
+        <div class="flex items-center gap-2 no-print">
+          <button id="btn-print-detail" type="button" class="rounded-lg bg-slate-800 px-3 py-1.5 text-xs font-medium text-white hover:bg-slate-700">Print</button>
+          <button id="btn-close-modal" type="button" class="rounded-lg bg-slate-800 px-2.5 py-1.5 text-xs font-medium text-slate-300 hover:text-white">✕</button>
+        </div>
+      </div>
+      <div id="modal-body" class="p-6 space-y-5 text-sm max-h-[75vh] overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const DEFAULT_BACKEND_URL = 'https://script.google.com/macros/s/AKfycbzmfsX3oDYwadwylsMXfbb5Gz8cAEm0xDVOVSn3pfxpNT4htBrrCUqlVBoxA5HoRaiW/exec';
+      const ADMIN_PASSCODE = 'admin123';
+      const AUTH_KEY = 'reportfraud_admin_unlocked_v1';
+
+      let allClaims = [];
+      let filteredClaims = [];
+      let viewMode = 'cards';
+
+      const lockScreen = document.getElementById('lock-screen');
+      const dashboard = document.getElementById('dashboard');
+      const loginForm = document.getElementById('login-form');
+      const passcodeInput = document.getElementById('passcode-input');
+      const loginError = document.getElementById('login-error');
+      const syncBanner = document.getElementById('sync-banner');
+      const syncBannerText = document.getElementById('sync-banner-text');
+
+      function showToast(message, isError = false) {
+        const toast = document.getElementById('toast');
+        document.getElementById('toast-message').textContent = message;
+        const icon = document.getElementById('toast-icon');
+        icon.textContent = isError ? '!' : '✓';
+        icon.className = isError
+          ? 'inline-flex h-5 w-5 items-center justify-center rounded-full bg-red-500 text-xs text-white'
+          : 'inline-flex h-5 w-5 items-center justify-center rounded-full bg-emerald-500 text-xs text-white';
+        toast.classList.remove('hidden');
+        toast.classList.add('flex');
+        clearTimeout(window.__toastTimer);
+        window.__toastTimer = setTimeout(() => {
+          toast.classList.add('hidden');
+          toast.classList.remove('flex');
+        }, 3000);
+      }
+
+      function unlock() {
+        lockScreen.classList.add('hidden');
+        dashboard.classList.remove('hidden');
+        fetchClaims();
+      }
+
+      loginForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (passcodeInput.value === ADMIN_PASSCODE) {
+          loginError.classList.add('hidden');
+          try { sessionStorage.setItem(AUTH_KEY, '1'); } catch (err) {}
+          unlock();
+        } else {
+          loginError.classList.remove('hidden');
+        }
+      });
+
+      document.getElementById('btn-lock').addEventListener('click', () => {
+        try { sessionStorage.removeItem(AUTH_KEY); } catch (err) {}
+        passcodeInput.value = '';
+        dashboard.classList.add('hidden');
+        lockScreen.classList.remove('hidden');
+      });
+
+      function setBanner(type, text, showSampleBtn = false) {
+        syncBanner.classList.remove('hidden', 'bg-amber-50', 'border-amber-200', 'text-amber-900', 'bg-emerald-50', 'border-emerald-200', 'text-emerald-900', 'bg-blue-50', 'border-blue-200', 'text-blue-900');
+        if (type === 'warn') {
+          syncBanner.classList.add('bg-amber-50', 'border-amber-200', 'text-amber-900');
+        } else if (type === 'ok') {
+          syncBanner.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-900');
+        } else {
+          syncBanner.classList.add('bg-blue-50', 'border-blue-200', 'text-blue-900');
+        }
+        syncBannerText.textContent = text;
+        document.getElementById('btn-load-sample').classList.toggle('hidden', !showSampleBtn);
+      }
+
+      async function fetchClaims() {
+        const tbody = document.getElementById('claims-tbody');
+        tbody.innerHTML = '<tr><td colspan="7" class="py-10 text-center text-slate-500 text-sm">Loading submissions from Google Sheet...</td></tr>';
+        try {
+          const res = await fetch(DEFAULT_BACKEND_URL);
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          if (Array.isArray(data.claims)) {
+            allClaims = data.claims;
+            setBanner('ok', `Connected to Google Sheet — showing ${allClaims.length} submission(s).`, false);
+            applyFilters();
+            return;
+          }
+          // Old doGet() without claims array
+          allClaims = [];
+          setBanner('warn', 'Connected to Apps Script, but doGet() is not returning rows yet. Update doGet() in Apps Script to view live sheet rows here, or import a JSON/load sample preview.', true);
+          applyFilters();
+        } catch (err) {
+          allClaims = [];
+          setBanner('warn', 'Could not fetch from Google Sheet in this preview. Upload admin.html to GitHub Pages (with updated doGet() in Apps Script) or use Import JSON / Sample Preview.', true);
+          applyFilters();
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function updateKPIs(list) {
+        document.getElementById('kpi-total').textContent = list.length;
+
+        const totalAmt = list.reduce((sum, c) => sum + (parseFloat(c.amount) || 0), 0);
+        document.getElementById('kpi-amount').textContent = '$' + totalAmt.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+        if (!list.length) {
+          document.getElementById('kpi-category').textContent = '—';
+          document.getElementById('kpi-latest').textContent = '—';
+          return;
+        }
+
+        const counts = {};
+        list.forEach((c) => {
+          const cat = c.scamType || 'Other';
+          counts[cat] = (counts[cat] || 0) + 1;
+        });
+        const topCat = Object.entries(counts).sort((a, b) => b[1] - a[1])[0][0];
+        document.getElementById('kpi-category').textContent = topCat;
+        document.getElementById('kpi-latest').textContent = list[0].generatedAt || list[0].transactionDate || '—';
+      }
+
+      function applyFilters() {
+        const q = document.getElementById('search-input').value.trim().toLowerCase();
+        const cat = document.getElementById('filter-category').value;
+        const method = document.getElementById('filter-method').value;
+
+        filteredClaims = allClaims.filter((c) => {
+          const name = [c.firstName, c.middleName, c.lastName].filter(Boolean).join(' ') || c.fullName || '';
+          const matchQ = !q || [
+            c.referenceId, name, c.email, c.phone, c.telephone,
+            c.street1, c.city, c.state, c.zip,
+            c.merchantName, c.transactionId, c.caseNumber, c.description
+          ]
+            .filter(Boolean)
+            .some((v) => String(v).toLowerCase().includes(q));
+          const matchCat = !cat || c.scamType === cat;
+          const matchMethod = !method || c.paymentMethod === method;
+          return matchQ && matchCat && matchMethod;
+        });
+
+        updateKPIs(filteredClaims);
+        renderTable(filteredClaims);
+      }
+
+      function formatList(val) {
+        if (Array.isArray(val)) return val.length ? val.join(', ') : 'None';
+        return val ? String(val) : 'None';
+      }
+
+      function renderCards(list) {
+        const container = document.getElementById('claims-cards');
+        if (!list.length) {
+          container.innerHTML = '<div class="bg-white rounded-xl border border-slate-200 p-8 text-center text-slate-500 text-sm">No matching refund claims found.</div>';
+          return;
+        }
+        container.innerHTML = list.map((c, idx) => {
+          const amt = c.amount ? `${c.currency || 'USD'} ${Number(c.amount).toFixed(2)}` : '—';
+          return `
+            <article class="bg-white rounded-xl border border-slate-200 shadow-sm p-5 space-y-4">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                <div class="flex items-center gap-2.5 flex-wrap">
+                  <span class="font-mono text-xs font-bold text-blue-700 bg-blue-50 border border-blue-200 px-2.5 py-1 rounded-md">${escapeHtml(c.referenceId || '—')}</span>
+                  <span class="text-xs text-slate-500">Submitted: <strong class="text-slate-700">${escapeHtml(c.generatedAt || '—')}</strong></span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="text-sm font-bold text-red-700">${escapeHtml(amt)}</span>
+                  <button type="button" data-view-idx="${idx}" class="no-print rounded-lg border border-slate-300 bg-white px-3 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100">
+                    Print / Modal
+                  </button>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+                <div class="bg-slate-50 rounded-lg p-3 border border-slate-100 space-y-1">
+                  <p class="font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Claimant &amp; Contact</p>
+                  <p><span class="text-slate-500">First Name:</span> <span class="font-medium text-slate-900">${escapeHtml(c.firstName || '—')}</span></p>
+                  <p><span class="text-slate-500">Middle Name:</span> <span class="font-medium text-slate-900">${escapeHtml(c.middleName || '—')}</span></p>
+                  <p><span class="text-slate-500">Last Name:</span> <span class="font-medium text-slate-900">${escapeHtml(c.lastName || '—')}</span></p>
+                  <p><span class="text-slate-500">Email:</span> <span class="font-medium text-slate-900">${escapeHtml(c.email || '—')}</span></p>
+                  <p><span class="text-slate-500">Phone:</span> <span class="font-medium text-slate-900">${escapeHtml(c.phone || '—')}</span></p>
+                  <p><span class="text-slate-500">Telephone:</span> <span class="font-medium text-slate-900">${escapeHtml(c.telephone || '—')}</span></p>
+                  <p><span class="text-slate-500">Preferred Contact:</span> <span class="font-medium text-slate-900">${escapeHtml(c.contactPreference || '—')}</span></p>
+                </div>
+
+                <div class="bg-slate-50 rounded-lg p-3 border border-slate-100 space-y-1">
+                  <p class="font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Mailing Address</p>
+                  <p><span class="text-slate-500">Street 1:</span> <span class="font-medium text-slate-900">${escapeHtml(c.street1 || '—')}</span></p>
+                  <p><span class="text-slate-500">Street 2:</span> <span class="font-medium text-slate-900">${escapeHtml(c.street2 || '—')}</span></p>
+                  <p><span class="text-slate-500">City:</span> <span class="font-medium text-slate-900">${escapeHtml(c.city || '—')}</span></p>
+                  <p><span class="text-slate-500">State/Region:</span> <span class="font-medium text-slate-900">${escapeHtml(c.state || '—')}</span></p>
+                  <p><span class="text-slate-500">Zip/Postal:</span> <span class="font-medium text-slate-900">${escapeHtml(c.zip || '—')}</span></p>
+                </div>
+
+                <div class="bg-slate-50 rounded-lg p-3 border border-slate-100 space-y-1">
+                  <p class="font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Scam &amp; Transaction</p>
+                  <p><span class="text-slate-500">Category:</span> <span class="font-medium text-slate-900">${escapeHtml(c.scamType || '—')}</span></p>
+                  <p><span class="text-slate-500">Merchant / Entity:</span> <span class="font-medium text-slate-900">${escapeHtml(c.merchantName || '—')}</span></p>
+                  <p><span class="text-slate-500">Tx Date:</span> <span class="font-medium text-slate-900">${escapeHtml(c.transactionDate || '—')}</span></p>
+                  <p><span class="text-slate-500">Amount:</span> <span class="font-bold text-red-700">${escapeHtml(amt)}</span></p>
+                  <p><span class="text-slate-500">Payment Method:</span> <span class="font-medium text-slate-900">${escapeHtml(c.paymentMethod || '—')}</span></p>
+                  <p><span class="text-slate-500">Transaction ID:</span> <span class="font-mono text-slate-900">${escapeHtml(c.transactionId || '—')}</span></p>
+                </div>
+              </div>
+
+              <div class="text-xs space-y-2 border-t border-slate-100 pt-3">
+                <p><span class="font-semibold text-slate-600">Incident Description:</span> <span class="text-slate-800">${escapeHtml(c.description || '—')}</span></p>
+                <div class="grid grid-cols-1 sm:grid-cols-4 gap-2 pt-1">
+                  <p><span class="text-slate-500">Evidence:</span> <span class="font-medium text-slate-800">${escapeHtml(formatList(c.evidence))}</span></p>
+                  <p><span class="text-slate-500">Prior Reports:</span> <span class="font-medium text-slate-800">${escapeHtml(formatList(c.reportedTo))}</span></p>
+                  <p><span class="text-slate-500">Case #:</span> <span class="font-mono text-slate-800">${escapeHtml(c.caseNumber || '—')}</span></p>
+                  <p><span class="text-slate-500">Signed:</span> <span class="italic font-semibold text-slate-900">${escapeHtml(c.signature || '—')}</span> (${escapeHtml(c.signDate || '—')})</p>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      function renderTable(list) {
+        renderCards(list);
+        const tbody = document.getElementById('claims-tbody');
+        if (!list.length) {
+          tbody.innerHTML = '<tr><td colspan="27" class="py-10 text-center text-slate-500 text-sm">No matching refund claims found.</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = list.map((c, idx) => {
+          const amt = c.amount ? `${c.currency || 'USD'} ${Number(c.amount).toFixed(2)}` : '—';
+          return `
+            <tr class="hover:bg-slate-50 transition-colors">
+              <td class="py-3 px-3 font-mono font-semibold text-blue-700">${escapeHtml(c.referenceId || '—')}</td>
+              <td class="py-3 px-3 text-slate-600">${escapeHtml(c.generatedAt || '—')}</td>
+              <td class="py-3 px-3 font-medium text-slate-900">${escapeHtml(c.firstName || '—')}</td>
+              <td class="py-3 px-3 text-slate-700">${escapeHtml(c.middleName || '—')}</td>
+              <td class="py-3 px-3 font-medium text-slate-900">${escapeHtml(c.lastName || '—')}</td>
+              <td class="py-3 px-3 text-slate-700">${escapeHtml(c.email || '—')}</td>
+              <td class="py-3 px-3 text-slate-700">${escapeHtml(c.phone || '—')}</td>
+              <td class="py-3 px-3 text-slate-700">${escapeHtml(c.telephone || '—')}</td>
+              <td class="py-3 px-3 text-slate-700">${escapeHtml(c.street1 || '—')}</td>
+              <td class="py-3 px-3 text-slate-700">${escapeHtml(c.street2 || '—')}</td>
+              <td class="py-3 px-3 text-slate-700">${escapeHtml(c.city || '—')}</td>
+              <td class="py-3 px-3 text-slate-700">${escapeHtml(c.state || '—')}</td>
+              <td class="py-3 px-3 text-slate-700">${escapeHtml(c.zip || '—')}</td>
+              <td class="py-3 px-3 text-slate-700">${escapeHtml(c.contactPreference || '—')}</td>
+              <td class="py-3 px-3 text-slate-800">${escapeHtml(c.scamType || '—')}</td>
+              <td class="py-3 px-3 text-slate-800">${escapeHtml(c.merchantName || '—')}</td>
+              <td class="py-3 px-3 text-slate-600">${escapeHtml(c.transactionDate || '—')}</td>
+              <td class="py-3 px-3 font-semibold text-red-700">${escapeHtml(amt)}</td>
+              <td class="py-3 px-3 text-slate-700">${escapeHtml(c.paymentMethod || '—')}</td>
+              <td class="py-3 px-3 font-mono text-slate-700">${escapeHtml(c.transactionId || '—')}</td>
+              <td class="py-3 px-3 text-slate-700 max-w-xs truncate" title="${escapeHtml(c.description || '')}">${escapeHtml(c.description || '—')}</td>
+              <td class="py-3 px-3 text-slate-700">${escapeHtml(formatList(c.evidence))}</td>
+              <td class="py-3 px-3 text-slate-700">${escapeHtml(formatList(c.reportedTo))}</td>
+              <td class="py-3 px-3 font-mono text-slate-700">${escapeHtml(c.caseNumber || '—')}</td>
+              <td class="py-3 px-3 italic text-slate-900">${escapeHtml(c.signature || '—')}</td>
+              <td class="py-3 px-3 text-slate-600">${escapeHtml(c.signDate || '—')}</td>
+              <td class="py-3 px-3 text-right no-print">
+                <button type="button" data-view-idx="${idx}" class="rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100">
+                  View
+                </button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      function openDetailModal(claim) {
+        const fullName = [claim.firstName, claim.middleName, claim.lastName].filter(Boolean).join(' ') || claim.fullName || 'Unknown';
+        const address = [claim.street1, claim.street2, [claim.city, claim.state, claim.zip].filter(Boolean).join(', ')].filter(Boolean).join(', ') || 'Not provided';
+
+        document.getElementById('modal-ref').textContent = claim.referenceId || 'Claim Record';
+        document.getElementById('modal-body').innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="space-y-1.5">
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500">Claimant Info</h3>
+              <p><span class="text-slate-500">Name:</span> <span class="font-medium">${escapeHtml(fullName)}</span></p>
+              <p><span class="text-slate-500">Email:</span> ${escapeHtml(claim.email || '—')}</p>
+              <p><span class="text-slate-500">Phone:</span> ${escapeHtml(claim.phone || '—')}</p>
+              <p><span class="text-slate-500">Telephone:</span> ${escapeHtml(claim.telephone || 'Not provided')}</p>
+              <p><span class="text-slate-500">Address:</span> ${escapeHtml(address)}</p>
+              <p><span class="text-slate-500">Preferred Contact:</span> ${escapeHtml(claim.contactPreference || '—')}</p>
+            </div>
+            <div class="space-y-1.5">
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500">Transaction Info</h3>
+              <p><span class="text-slate-500">Category:</span> <span class="font-medium">${escapeHtml(claim.scamType || '—')}</span></p>
+              <p><span class="text-slate-500">Merchant / Entity:</span> ${escapeHtml(claim.merchantName || '—')}</p>
+              <p><span class="text-slate-500">Date:</span> ${escapeHtml(claim.transactionDate || '—')}</p>
+              <p><span class="text-slate-500">Amount:</span> <span class="font-bold text-red-700">${escapeHtml((claim.currency || 'USD') + ' ' + Number(claim.amount || 0).toFixed(2))}</span></p>
+              <p><span class="text-slate-500">Payment Method:</span> ${escapeHtml(claim.paymentMethod || '—')}</p>
+              <p><span class="text-slate-500">Transaction ID:</span> <span class="font-mono">${escapeHtml(claim.transactionId || 'N/A')}</span></p>
+            </div>
+          </div>
+          <div class="border-t border-slate-100 pt-3">
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Incident Narrative</h3>
+            <p class="bg-slate-50 rounded-lg border border-slate-200 p-3 text-slate-800 whitespace-pre-line">${escapeHtml(claim.description || '—')}</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 border-t border-slate-100 pt-3">
+            <div>
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Evidence</h3>
+              <p>${escapeHtml(Array.isArray(claim.evidence) ? claim.evidence.join(', ') : (claim.evidence || 'None'))}</p>
+            </div>
+            <div>
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Prior Reports</h3>
+              <p>${escapeHtml(Array.isArray(claim.reportedTo) ? claim.reportedTo.join(', ') : (claim.reportedTo || 'None'))} ${claim.caseNumber ? '(Case #: ' + escapeHtml(claim.caseNumber) + ')' : ''}</p>
+            </div>
+          </div>
+          <div class="border-t border-slate-200 pt-3 flex justify-between text-xs text-slate-600">
+            <span>Signed: <strong class="italic text-slate-900">${escapeHtml(claim.signature || '—')}</strong></span>
+            <span>Date: ${escapeHtml(claim.signDate || '—')}</span>
+          </div>
+        `;
+        const modal = document.getElementById('detail-modal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function handleViewClick(e) {
+        const btn = e.target.closest('[data-view-idx]');
+        if (!btn) return;
+        const idx = Number(btn.getAttribute('data-view-idx'));
+        if (filteredClaims[idx]) openDetailModal(filteredClaims[idx]);
+      }
+
+      document.getElementById('claims-cards').addEventListener('click', handleViewClick);
+      document.getElementById('claims-tbody').addEventListener('click', handleViewClick);
+
+      document.getElementById('btn-view-cards').addEventListener('click', () => {
+        viewMode = 'cards';
+        document.getElementById('claims-cards').classList.remove('hidden');
+        document.getElementById('claims-table-wrap').classList.add('hidden');
+        document.getElementById('btn-view-cards').className = 'rounded-md bg-white px-3 py-1 text-xs font-semibold text-slate-900 shadow-sm';
+        document.getElementById('btn-view-table').className = 'rounded-md px-3 py-1 text-xs font-medium text-slate-600 hover:text-slate-900';
+      });
+
+      document.getElementById('btn-view-table').addEventListener('click', () => {
+        viewMode = 'table';
+        document.getElementById('claims-cards').classList.add('hidden');
+        document.getElementById('claims-table-wrap').classList.remove('hidden');
+        document.getElementById('btn-view-table').className = 'rounded-md bg-white px-3 py-1 text-xs font-semibold text-slate-900 shadow-sm';
+        document.getElementById('btn-view-cards').className = 'rounded-md px-3 py-1 text-xs font-medium text-slate-600 hover:text-slate-900';
+      });
+
+      document.getElementById('btn-close-modal').addEventListener('click', () => {
+        const modal = document.getElementById('detail-modal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      });
+
+      document.getElementById('btn-print-detail').addEventListener('click', () => window.print());
+      document.getElementById('btn-refresh').addEventListener('click', fetchClaims);
+      document.getElementById('search-input').addEventListener('input', applyFilters);
+      document.getElementById('filter-category').addEventListener('change', applyFilters);
+      document.getElementById('filter-method').addEventListener('change', applyFilters);
+
+      document.getElementById('btn-export-csv').addEventListener('click', () => {
+        if (!filteredClaims.length) {
+          showToast('No claims to export.', true);
+          return;
+        }
+        const headers = [
+          'referenceId', 'generatedAt', 'firstName', 'middleName', 'lastName', 'email',
+          'phone', 'telephone', 'street1', 'street2', 'city', 'state', 'zip',
+          'contactPreference', 'scamType', 'merchantName', 'transactionDate',
+          'currency', 'amount', 'paymentMethod', 'transactionId', 'description',
+          'evidence', 'reportedTo', 'caseNumber', 'signature', 'signDate'
+        ];
+        const esc = (v) => `"${(Array.isArray(v) ? v.join('; ') : (v ?? '')).toString().replace(/"/g, '""')}"`;
+        const csv = [headers.join(','), ...filteredClaims.map((c) => headers.map((h) => esc(c[h])).join(','))].join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'refund-claims-export.csv';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('CSV exported!');
+      });
+
+      document.getElementById('input-import-json').addEventListener('change', async (e) => {
+        const files = Array.from(e.target.files || []);
+        if (!files.length) return;
+        let added = 0;
+        for (const file of files) {
+          try {
+            const text = await file.text();
+            const parsed = JSON.parse(text);
+            if (Array.isArray(parsed)) {
+              allClaims = [...parsed, ...allClaims];
+              added += parsed.length;
+            } else if (parsed && typeof parsed === 'object') {
+              allClaims.unshift(parsed);
+              added += 1;
+            }
+          } catch (err) {}
+        }
+        e.target.value = '';
+        applyFilters();
+        showToast(added ? `Imported ${added} claim(s).` : 'Could not parse JSON file.', !added);
+      });
+
+      document.getElementById('btn-load-sample').addEventListener('click', () => {
+        allClaims = [
+          {
+            referenceId: 'RF-2026-K9M2P1',
+            generatedAt: '12/15/2026, 10:15:00 AM',
+            firstName: 'Jordan',
+            middleName: 'Lee',
+            lastName: 'Taylor',
+            email: 'jordan.taylor@example.com',
+            phone: '+1 (404) 555-0192',
+            city: 'Atlanta',
+            state: 'GA',
+            zip: '30303',
+            contactPreference: 'Email',
+            scamType: 'Online Shopping / Non-Delivery',
+            merchantName: 'DirectDealsOutlet-Shop.com',
+            transactionDate: '2026-12-14',
+            currency: 'USD',
+            amount: '249.99',
+            paymentMethod: 'PayPal',
+            transactionId: 'TXN-88412093',
+            description: 'Purchased electronics from the website listed above. Received a fake tracking number and merchant stopped responding.',
+            evidence: ['Receipts / Order Confirmation', 'Screenshots / Chat Logs'],
+            reportedTo: ['Payment Platform'],
+            caseNumber: 'PP-2026-9910',
+            signature: 'Jordan Taylor',
+            signDate: '2026-12-15'
+          },
+          {
+            referenceId: 'RF-2026-X4R7Q8',
+            generatedAt: '12/14/2026, 4:40:00 PM',
+            firstName: 'Maya',
+            lastName: 'Patel',
+            email: 'maya.patel@example.com',
+            phone: '+1 (312) 555-0184',
+            city: 'Chicago',
+            state: 'IL',
+            zip: '60601',
+            contactPreference: 'Phone Call',
+            scamType: 'Tech Support / Impersonation',
+            merchantName: 'QuickFix Support Desk',
+            transactionDate: '2026-12-13',
+            currency: 'USD',
+            amount: '500.00',
+            paymentMethod: 'Gift Card',
+            transactionId: 'GC-772190',
+            description: 'Caller claimed to be from security support and requested gift card codes to resolve a fake alert.',
+            evidence: ['Phone / Call Records', 'Receipts / Order Confirmation'],
+            reportedTo: ['FTC / IC3 / Consumer Agency'],
+            caseNumber: 'FTC-90211',
+            signature: 'Maya Patel',
+            signDate: '2026-12-14'
+          }
+        ];
+        setBanner('info', 'Showing sample preview claims (2 records).', false);
+        applyFilters();
+        showToast('Sample claims loaded!');
+      });
+
+      try {
+        if (sessionStorage.getItem(AUTH_KEY) === '1') {
+          unlock();
+        }
+      } catch (err) {}
+    })();
+  </script>
+</body>
+</html>
