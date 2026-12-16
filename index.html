@@ -748,8 +748,8 @@
       function getNextStepsAdvice(method) {
         const map = {
           'PayPal': 'Open a dispute in the PayPal Resolution Center (within 180 days) and escalate to a claim if the seller does not respond. Attach this claim summary and your supporting screenshots.',
-          'Peer-to-Peer (Zelle / Venmo / CashApp)': 'Report the transaction inside the payment app immediately and file a fraud report with the FTC (reportfraud.ftc.gov) and local law enforcement.',
-          'Cryptocurrency': 'Record all wallet addresses and transaction hashes, report immediately to local law enforcement and IC3 (ic3.gov) or your national cybercrime portal, and notify the platform if funds moved through an exchange.',
+          'Peer-to-Peer (Zelle / Venmo / CashApp)': 'Report the transaction inside the payment app immediately and file a fraud report with the FTC (ftc.gov) and local law enforcement.',
+          'Cryptocurrency': 'Record all wallet addresses and transaction hashes, report immediately to local law enforcement or your national cybercrime portal, and notify the platform if funds moved through an exchange.',
           'Gift Card': 'Keep the physical card and purchase receipt, contact the payment recepit immediately to freeze any remaining balance, and report the scam to FTC.'
         };
         return map[method] || 'Submit this claim summary to your payment platform, local law enforcement, and national consumer protection agency (such as reportfraud.ftc.gov or ic3.gov) along with your supporting evidence.';
